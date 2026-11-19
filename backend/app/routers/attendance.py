@@ -1,6 +1,6 @@
-from datetime import date, timedelta
-from typing import Dict, List
-from fastapi import APIRouter, Depends, HTTPException
+from datetime import date, timedelta, datetime
+from typing import Dict, List, Optional
+from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 from sqlalchemy import and_
@@ -15,41 +15,13 @@ from .. import auth_utils
 
 router = APIRouter(prefix="/attendance", tags=["attendance"])
 
-# ---------------------------------------------------------
-# HELPER: Calculate Month-Accurate Dates
-# ---------------------------------------------------------
-def add_months(source_date: date, months: int) -> date:
-    """
-    Smartly adds months to a date. 
-    Handles end-of-month edge cases (e.g. Jan 31 + 1 month -> Feb 28/29).
-    """
-    month = source_date.month - 1 + months
-    year = source_date.year + month // 12
-    month = month % 12 + 1
-    day = min(source_date.day, calendar.monthrange(year, month)[1])
-    return date(year, month, day)
-
-def get_current_billing_cycle(join_date: date, report_date: date):
-    """
-    Calculates the Start and End date for the cycle relevant to 'report_date'.
-    Iterates forward from join_date until we bracket the report_date.
-    """
-    cycle_start = join_date
-    cycle_end = add_months(cycle_start, 1)
-
-    # Loop: While the cycle has finished BEFORE today, move to the next cycle.
-    # Example: Cycle End Jan 12 <= Report Jan 25? Yes -> Move to Jan 12-Feb 12
-    while cycle_end <= report_date:
-        cycle_start = cycle_end
-        cycle_end = add_months(cycle_start, 1)
-        
-    return cycle_start, cycle_end
-
 # ---------------------------
 # GENERATE REPORT (Excel)
 # ---------------------------
 @router.get("/report", response_class=StreamingResponse)
 def generate_attendance_report(
+    month: Optional[int] = Query(None, description="Month 1-12"),
+    year: Optional[int] = Query(None, description="Year"),
     db: Session = Depends(get_db),
     current_user: models.User = Depends(get_current_user)
 ):
@@ -61,14 +33,11 @@ def generate_attendance_report(
     report_data = []
 
     today = date.today()
+    target_year = year or today.year
+    target_month = month or today.month
+    month_name = calendar.month_name[target_month]
 
     for player in players:
-        join_date = player.created_at.date()
-        
-        # 1. Calculate the dynamic cycle based on TODAY
-        start_date, end_date = get_current_billing_cycle(join_date, today)
-        
-        # 2. Total Expected Classes
         total_classes_expected = 0
         program_name = player.program or ""
         
@@ -76,39 +45,25 @@ def generate_attendance_report(
             total_classes_expected = 8
         elif "4-Day" in program_name:
             total_classes_expected = 16
-            
-        # 3. Classes Attended (ONLY within this calculated cycle)
+
         attended_count = 0
-        
         for record in player.attendance:
-            if record.status: # If Present
-                # Check for count in the specific cycle [start_date, end_date)
-                if start_date <= record.date < end_date:
+            if record.status:
+                rec_date = record.date
+                if isinstance(rec_date, datetime):
+                    rec_date = rec_date.date()
+                if rec_date.year == target_year and rec_date.month == target_month:
                     attended_count += 1
 
-        # 4. Status Logic
-        # Rule A: If in First Month -> Always Active
-        # Rule B: If in Subsequent Month -> Active ONLY if they have attended classes in this cycle
-        
-        first_month_end = add_months(join_date, 1)
-        
-        is_active = "Inactive"
-        
-        if today < first_month_end:
-            is_active = "Active"  # Still in their first month
-        elif attended_count > 0:
-            is_active = "Active"  # Has attended classes in the current renewed cycle
-        else:
-            is_active = "Inactive" # Cycle renewed, but no attendance recorded yet
+        is_active = "Active" if attended_count > 0 else "Inactive"
         
         report_data.append({
             "Player Name": player.name,
-            "Batch": player.batch or "N/A",
-            "Cycle Start": start_date,
-            "Cycle End": end_date,
+            "Batch": player.batch or "Batch 1",
+            "Month": f"{month_name} {target_year}",
             "Program": program_name,
-            "Total Classes (Cap)": total_classes_expected,
-            "Attended (This Cycle)": attended_count,
+            "Total Expected Classes": total_classes_expected,
+            "Attended Classes": attended_count,
             "Status": is_active
         })
 
@@ -118,12 +73,12 @@ def generate_attendance_report(
     # Create Excel buffer
     buffer = BytesIO()
     with pd.ExcelWriter(buffer, engine='openpyxl') as writer:
-        df.to_excel(writer, index=False, sheet_name="Attendance Report")
+        df.to_excel(writer, index=False, sheet_name=f"Attendance {month_name}")
     
     buffer.seek(0)
     
     headers = {
-        'Content-Disposition': f'attachment; filename="attendance_report_{today}.xlsx"'
+        'Content-Disposition': f'attachment; filename="attendance_report_{month_name}_{target_year}.xlsx"'
     }
     
     return StreamingResponse(buffer, headers=headers, media_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
@@ -133,20 +88,41 @@ def generate_attendance_report(
 # GET all players with attendance count
 # ---------------------------
 @router.get("/", response_model=List[schemas.PlayerOut])
-def get_players(db: Session = Depends(get_db)):
+def get_players(
+    month: Optional[int] = Query(None),
+    year: Optional[int] = Query(None),
+    db: Session = Depends(get_db)
+):
     players = db.query(models.Player).all()
     result = []
+    today = date.today()
+    target_year = year or today.year
+    target_month = month or today.month
+
     for p in players:
-        attended_count = (
-            db.query(models.Attendance)
-            .filter(models.Attendance.player_id == p.id, models.Attendance.status == True)
-            .count()
-        )
+        attended_count = 0
+        for rec in p.attendance:
+            if rec.status:
+                rec_date = rec.date
+                if isinstance(rec_date, datetime):
+                    rec_date = rec_date.date()
+                if rec_date.year == target_year and rec_date.month == target_month:
+                    attended_count += 1
+
         result.append({
             "id": p.id,
             "name": p.name,
             "program": p.program,
+            "batch": p.batch,
+            "phone": p.phone,
+            "avatar": p.avatar,
+            "gender": p.gender,
+            "age": p.age,
+            "joining_date": p.joining_date,
+            "created_at": p.created_at,
             "attendedClasses": attended_count,
+            "weeklyAttendance": 0,
+            "performance_ratings": p.performance_ratings or {}
         })
     return result
 

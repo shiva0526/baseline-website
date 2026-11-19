@@ -1,7 +1,7 @@
-from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Query
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
-from typing import List
+from typing import List, Optional
 from datetime import date, timedelta, datetime
 import calendar
 import os
@@ -16,63 +16,32 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 router = APIRouter(prefix="/players", tags=["players"])
 
-# --- Helper Functions ---
-
-def add_months(source_date: date, months: int) -> date:
-    """Smartly adds months handling month-end edges"""
-    if not source_date:
-        source_date = date.today()
-    month = source_date.month - 1 + months
-    year = source_date.year + month // 12
-    month = month % 12 + 1
-    day = min(source_date.day, calendar.monthrange(year, month)[1])
-    return date(year, month, day)
-
-def get_current_billing_cycle(join_date: date | None, report_date: date):
-    """Calculates the start/end of the billing cycle"""
-    if not join_date:
-        join_date = report_date - timedelta(days=30)
-    cycle_start = join_date
-    cycle_end = add_months(cycle_start, 1)
-    
-    count = 0
-    while cycle_end <= report_date and count < 120:
-        cycle_start = cycle_end
-        cycle_end = add_months(cycle_start, 1)
-        count += 1
-        
-    return cycle_start, cycle_end
-
 # --- Endpoints ---
 
 @router.get("/", response_model=List[schemas.PlayerOut])
-def list_players(db: Session = Depends(get_db)):
+def list_players(
+    month: Optional[int] = Query(None, description="Calendar month 1-12"),
+    year: Optional[int] = Query(None, description="Calendar year"),
+    db: Session = Depends(get_db)
+):
     try:
         players = db.query(models.Player).all()
     except Exception as query_err:
         print(f"Error querying players table: {query_err}")
-        import traceback
-        traceback.print_exc()
         return []
 
     result = []
     today = date.today()
+    target_year = year or today.year
+    target_month = month or today.month
+
+    # Current week range (Monday to Sunday)
     start_of_week = today - timedelta(days=today.weekday())
+    end_of_week = start_of_week + timedelta(days=6)
 
     for p in players:
         try:
-            # Handle datetime conversion safely
-            raw_join = getattr(p, "joining_date", None) or getattr(p, "created_at", None) or today
-            if isinstance(raw_join, datetime):
-                join_date = raw_join.date()
-            elif isinstance(raw_join, date):
-                join_date = raw_join
-            else:
-                join_date = today
-
-            cycle_start, cycle_end = get_current_billing_cycle(join_date, today)
-            
-            attended_count_cycle = 0
+            attended_count_month = 0
             weekly_attendance = 0
             
             p_attendance = getattr(p, "attendance", None) or []
@@ -83,12 +52,12 @@ def list_players(db: Session = Depends(get_db)):
                         rec_date = rec_date.date()
                     
                     if rec_date:
-                        # Monthly Count
-                        if cycle_start and cycle_end and cycle_start <= rec_date < cycle_end:
-                            attended_count_cycle += 1
+                        # Monthly count: matches the target calendar month (resets on the 1st of every month)
+                        if rec_date.year == target_year and rec_date.month == target_month:
+                            attended_count_month += 1
                         
-                        # Weekly Count
-                        if rec_date >= start_of_week:
+                        # Weekly count: within the current active week
+                        if start_of_week <= rec_date <= end_of_week:
                             weekly_attendance += 1
 
             result.append({
@@ -102,7 +71,7 @@ def list_players(db: Session = Depends(get_db)):
                 "age": getattr(p, "age", None),
                 "joining_date": getattr(p, "joining_date", None),
                 "created_at": getattr(p, "created_at", None),
-                "attendedClasses": attended_count_cycle, 
+                "attendedClasses": attended_count_month, 
                 "weeklyAttendance": weekly_attendance,
                 "performance_ratings": getattr(p, "performance_ratings", None) or {}
             })
@@ -163,17 +132,9 @@ def update_performance(player_id: int, payload: schemas.PlayerPerformanceUpdate,
     
     today = date.today()
     start_of_week = today - timedelta(days=today.weekday())
-    raw_join = getattr(p, "joining_date", None) or getattr(p, "created_at", None) or today
-    if isinstance(raw_join, datetime):
-        join_date = raw_join.date()
-    elif isinstance(raw_join, date):
-        join_date = raw_join
-    else:
-        join_date = today
-
-    cycle_start, cycle_end = get_current_billing_cycle(join_date, today)
+    end_of_week = start_of_week + timedelta(days=6)
     
-    attended_count_cycle = 0
+    attended_count_month = 0
     weekly_attendance = 0
     
     for record in getattr(p, "attendance", []) or []:
@@ -181,10 +142,11 @@ def update_performance(player_id: int, payload: schemas.PlayerPerformanceUpdate,
             rec_date = getattr(record, "date", None)
             if isinstance(rec_date, datetime):
                 rec_date = rec_date.date()
-            if rec_date and cycle_start and cycle_end and (cycle_start <= rec_date < cycle_end):
-                attended_count_cycle += 1
-            if rec_date and rec_date >= start_of_week:
-                weekly_attendance += 1
+            if rec_date:
+                if rec_date.year == today.year and rec_date.month == today.month:
+                    attended_count_month += 1
+                if start_of_week <= rec_date <= end_of_week:
+                    weekly_attendance += 1
 
     return {
         "id": p.id,
@@ -197,7 +159,7 @@ def update_performance(player_id: int, payload: schemas.PlayerPerformanceUpdate,
         "age": p.age,
         "joining_date": p.joining_date,
         "created_at": p.created_at,
-        "attendedClasses": attended_count_cycle, 
+        "attendedClasses": attended_count_month, 
         "weeklyAttendance": weekly_attendance,
         "performance_ratings": p.performance_ratings or {}
     }
@@ -218,27 +180,20 @@ def update_player(player_id: int, payload: schemas.PlayerUpdate, db: Session = D
     
     today = date.today()
     start_of_week = today - timedelta(days=today.weekday())
-    raw_join = getattr(p, "joining_date", None) or getattr(p, "created_at", None) or today
-    if isinstance(raw_join, datetime):
-        join_date = raw_join.date()
-    elif isinstance(raw_join, date):
-        join_date = raw_join
-    else:
-        join_date = today
-
-    cycle_start, cycle_end = get_current_billing_cycle(join_date, today)
+    end_of_week = start_of_week + timedelta(days=6)
     
-    attended_count_cycle = 0
+    attended_count_month = 0
     weekly_attendance = 0
     for record in getattr(p, "attendance", []) or []:
         if getattr(record, "status", False):
             rec_date = getattr(record, "date", None)
             if isinstance(rec_date, datetime):
                 rec_date = rec_date.date()
-            if rec_date and cycle_start and cycle_end and (cycle_start <= rec_date < cycle_end):
-                attended_count_cycle += 1
-            if rec_date and rec_date >= start_of_week:
-                weekly_attendance += 1
+            if rec_date:
+                if rec_date.year == today.year and rec_date.month == today.month:
+                    attended_count_month += 1
+                if start_of_week <= rec_date <= end_of_week:
+                    weekly_attendance += 1
 
     return {
         "id": p.id,
@@ -251,7 +206,7 @@ def update_player(player_id: int, payload: schemas.PlayerUpdate, db: Session = D
         "age": p.age,
         "joining_date": p.joining_date,
         "created_at": p.created_at,
-        "attendedClasses": attended_count_cycle,
+        "attendedClasses": attended_count_month,
         "weeklyAttendance": weekly_attendance,
         "performance_ratings": p.performance_ratings or {}
     }

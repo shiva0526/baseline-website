@@ -188,7 +188,7 @@ const AttendanceTab = ({
                         {isOver && <span className="text-xs text-yellow-500 font-bold">⚠ Limit</span>}
                       </div>
                       <p className="text-xs text-gray-500 mt-0.5">
-                        {p.attendedClasses} classes · {p.weeklyAttendance} this week
+                        {p.attendedClasses} classes ({currentMonth.toLocaleDateString('en-US', { month: 'short' })}) · {p.weeklyAttendance} this week
                       </p>
                     </div>
                     <div className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 transition-all ${
@@ -214,7 +214,7 @@ const AttendanceTab = ({
                           <span className="text-primary">{p.program}</span>
                           <span>• {p.batch || 'Batch 1'}</span>
                           <span className={isOver ? "text-yellow-500 font-bold" : ""}>• Week: {p.weeklyAttendance}</span>
-                          <span>• Classes: {p.attendedClasses}</span>
+                          <span>• {currentMonth.toLocaleDateString('en-US', { month: 'short' })}: {p.attendedClasses} classes</span>
                         </div>
                       </div>
                     </div>

@@ -36,31 +36,6 @@ export function usePlayers() {
     return matchesSearch && matchesBatch;
   });
 
-  const isNotified = (player: Player) => {
-    const joinDate = player.joining_date ? new Date(player.joining_date) : (player.created_at ? new Date(player.created_at) : null);
-    if (!joinDate) return false;
-
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    let cycleStart = new Date(joinDate);
-    cycleStart.setHours(0, 0, 0, 0);
-
-    let cycleEnd = new Date(cycleStart);
-    cycleEnd.setMonth(cycleEnd.getMonth() + 1);
-
-    while (cycleEnd <= today) {
-      cycleStart = new Date(cycleEnd);
-      cycleEnd = new Date(cycleStart);
-      cycleEnd.setMonth(cycleEnd.getMonth() + 1);
-    }
-
-    const threeDaysBefore = new Date(cycleEnd);
-    threeDaysBefore.setDate(threeDaysBefore.getDate() - 3);
-
-    return today >= threeDaysBefore && today < cycleEnd;
-  };
-
   const handleAddPlayer = async () => {
     if (!newPlayer.name) return;
     try {
@@ -93,7 +68,6 @@ export function usePlayers() {
     selectedPlayerIds, setSelectedPlayerIds,
     showWhatsAppDialog, setShowWhatsAppDialog,
     filteredPlayers,
-    isNotified,
     handleAddPlayer,
     handleRemovePlayer,
     confirmRemovePlayer,

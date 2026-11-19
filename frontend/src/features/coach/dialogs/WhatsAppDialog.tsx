@@ -8,11 +8,10 @@ interface WhatsAppDialogProps {
   show: boolean;
   players: Player[];
   selectedPlayerIds: Set<number>;
-  isNotified: (player: Player) => boolean;
   onClose: () => void;
 }
 
-const WhatsAppDialog = ({ show, players, selectedPlayerIds, isNotified, onClose }: WhatsAppDialogProps) => {
+const WhatsAppDialog = ({ show, players, selectedPlayerIds, onClose }: WhatsAppDialogProps) => {
   const { toast } = useToast();
 
   if (!show) return null;
@@ -22,7 +21,7 @@ const WhatsAppDialog = ({ show, players, selectedPlayerIds, isNotified, onClose 
       const p = players.find(player => player.id === id);
       if (p && p.phone) {
         const message = encodeURIComponent(
-          `Hello ${p.name},\n\nHere is your attendance report for this cycle:\n- Attended: ${p.attendedClasses} classes\n- Weekly Avg: ${p.weeklyAttendance}\n- Status: ${p.attendedClasses > 0 ? "Active" : "Inactive"}\n\nKeep up the great work!\n- Baseline Elite Academy`
+          `Hello ${p.name},\n\nHere is your monthly attendance report:\n- Attended: ${p.attendedClasses} classes this month\n- Weekly Attendance: ${p.weeklyAttendance}\n- Status: ${p.attendedClasses > 0 ? "Active" : "Inactive"}\n\nKeep up the great work!\n- Baseline Elite Academy`
         );
         window.open(`https://wa.me/${p.phone.replace(/\D/g, "")}?text=${message}`, '_blank');
       }
@@ -52,8 +51,8 @@ const WhatsAppDialog = ({ show, players, selectedPlayerIds, isNotified, onClose 
                 const p = players.find(player => player.id === id);
                 return p ? (
                   <div key={id} className="flex justify-between items-center text-sm">
-                    <span className="font-medium">{p.name} {isNotified(p) && <span className="text-yellow-500">(!)</span>}</span>
-                    <span className="text-gray-500">{p.phone || 'No phone'}</span>
+                    <span className="font-medium text-white">{p.name}</span>
+                    <span className="text-gray-400">{p.phone || 'No phone'}</span>
                   </div>
                 ) : null;
               })}
@@ -64,7 +63,7 @@ const WhatsAppDialog = ({ show, players, selectedPlayerIds, isNotified, onClose 
             <div className="p-4 bg-primary/10 border border-primary/20 rounded-lg">
               <h4 className="text-primary font-semibold text-sm mb-2 uppercase tracking-wider">Example Message Preview</h4>
               <div className="bg-white/5 p-3 rounded text-sm text-gray-300 italic whitespace-pre-wrap">
-                {"Hello [NAME],\n\nHere is your attendance report for this cycle:\n- Attended: [X] classes\n- Weekly Avg: [Y]\n- Status: [ACTIVE/INACTIVE]\n\nKeep up the great work!\n- Baseline Elite Academy"}
+                {"Hello [NAME],\n\nHere is your monthly attendance report:\n- Attended: [X] classes this month\n- Weekly Attendance: [Y]\n- Status: [ACTIVE/INACTIVE]\n\nKeep up the great work!\n- Baseline Elite Academy"}
               </div>
             </div>
             

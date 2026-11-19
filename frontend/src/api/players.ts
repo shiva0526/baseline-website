@@ -1,16 +1,17 @@
 import axiosClient from "./axiosClient";
 
-export const getPlayers = async () => {
-  const res = await axiosClient.get("/players/");
+export const getPlayers = async (month?: number, year?: number) => {
+  const params: Record<string, number> = {};
+  if (month) params.month = month;
+  if (year) params.year = year;
+  const res = await axiosClient.get("/players/", { params });
   return res.data;
 };
-
 
 export const addPlayer = async (player: { name: string; program: "2-Day" | "4-Day"; batch?: string }) => {
   const res = await axiosClient.post("/players/", player);
   return res.data;
 };
-
 
 export const removePlayer = async (id: number) => {
   await axiosClient.delete(`/players/${id}`);

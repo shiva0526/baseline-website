@@ -62,6 +62,13 @@ export function useAttendance(players: Player[], setPlayers: React.Dispatch<Reac
     setUnsavedDates((prev) => ({ ...prev, [selectedDate]: true }));
   };
 
+  // Re-fetch monthly player attendance counts whenever month changes
+  useEffect(() => {
+    const month = currentMonth.getMonth() + 1;
+    const year = currentMonth.getFullYear();
+    getPlayers(month, year).then(setPlayers).catch(console.error);
+  }, [currentMonth, setPlayers]);
+
   useEffect(() => {
     let mounted = true;
     setAttendanceLoading(true);
@@ -77,7 +84,9 @@ export function useAttendance(players: Player[], setPlayers: React.Dispatch<Reac
   const handleUpdateAttendance = async () => {
     try {
       await updateAttendance(selectedDate, attendance[selectedDate] || {});
-      const updated = await getPlayers();
+      const month = currentMonth.getMonth() + 1;
+      const year = currentMonth.getFullYear();
+      const updated = await getPlayers(month, year);
       setPlayers(updated);
       setUnsavedDates((prev) => ({ ...prev, [selectedDate]: false }));
       toast({ title: "Attendance Updated" });
@@ -86,11 +95,14 @@ export function useAttendance(players: Player[], setPlayers: React.Dispatch<Reac
 
   const handleDownloadReport = async () => {
     try {
-      const blob = await downloadAttendanceReport();
+      const month = currentMonth.getMonth() + 1;
+      const year = currentMonth.getFullYear();
+      const blob = await downloadAttendanceReport(month, year);
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.setAttribute("download", `report_${new Date().toISOString().split('T')[0]}.xlsx`);
+      const monthLabel = currentMonth.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }).replace(' ', '_');
+      link.setAttribute("download", `attendance_report_${monthLabel}.xlsx`);
       document.body.appendChild(link); link.click(); link.remove();
       toast({ title: "Report Downloaded" });
     } catch { toast({ title: "Download Failed", variant: "destructive" }); }

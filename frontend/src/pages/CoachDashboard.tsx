@@ -122,7 +122,6 @@ const CoachDashboard = () => {
                 <Button variant="outline" size="sm" onClick={() => { if (playerHook.selectedPlayerIds.size === playerHook.filteredPlayers.length && playerHook.filteredPlayers.length > 0) playerHook.setSelectedPlayerIds(new Set()); else playerHook.setSelectedPlayerIds(new Set(playerHook.filteredPlayers.map(p => p.id))); }} className="bg-gray-800/50 border-gray-700 text-white hover:bg-gray-700">
                   {playerHook.selectedPlayerIds.size === playerHook.filteredPlayers.length && playerHook.filteredPlayers.length > 0 ? 'Deselect All' : 'Select All'}
                 </Button>
-                <Button variant="outline" size="sm" onClick={() => { const notifiedIds = playerHook.filteredPlayers.filter(playerHook.isNotified).map(p => p.id); playerHook.setSelectedPlayerIds(new Set(notifiedIds)); }} className="bg-gray-800/50 border-gray-700 text-yellow-500 hover:bg-gray-700">Notified Only (!)</Button>
                 <Button size="sm" disabled={playerHook.selectedPlayerIds.size === 0} onClick={() => playerHook.setShowWhatsAppDialog(true)} className="bg-[#25D366] hover:bg-[#128C7E] text-white ml-auto">
                   Send WhatsApp ({playerHook.selectedPlayerIds.size})
                 </Button>
@@ -139,7 +138,6 @@ const CoachDashboard = () => {
                       <div className="flex-1">
                         <h3 className="font-semibold flex items-center gap-2">
                           {player.name}
-                          {playerHook.isNotified(player) && <span className="w-5 h-5 bg-yellow-500 text-black text-xs font-bold rounded-full flex items-center justify-center animate-pulse">!</span>}
                         </h3>
                         <div className="flex items-center gap-3 text-sm text-gray-400 mt-0.5">
                           <span className="bg-primary/20 text-primary px-2 rounded-full text-xs">{player.program}</span>
@@ -162,7 +160,6 @@ const CoachDashboard = () => {
         show={playerHook.showWhatsAppDialog}
         players={playerHook.players}
         selectedPlayerIds={playerHook.selectedPlayerIds}
-        isNotified={playerHook.isNotified}
         onClose={() => playerHook.setShowWhatsAppDialog(false)}
       />
       <RemovePlayerDialog
@@ -252,10 +249,9 @@ const CoachDashboard = () => {
                 {moreActiveSection === 'reports' && (
                   <div className="space-y-4 pt-2">
                     <div className="flex gap-2">
-                      <button onClick={() => { if (playerHook.selectedPlayerIds.size === playerHook.filteredPlayers.length && playerHook.filteredPlayers.length > 0) playerHook.setSelectedPlayerIds(new Set()); else playerHook.setSelectedPlayerIds(new Set(playerHook.filteredPlayers.map(p => p.id))); }} className="flex-1 py-2 text-sm bg-gray-800 text-gray-300 rounded-lg hover:bg-gray-700 transition-all touch-manipulation">
+                      <button onClick={() => { if (playerHook.selectedPlayerIds.size === playerHook.filteredPlayers.length && playerHook.filteredPlayers.length > 0) playerHook.setSelectedPlayerIds(new Set()); else playerHook.setSelectedPlayerIds(new Set(playerHook.filteredPlayers.map(p => p.id))); }} className="w-full py-2 text-sm bg-gray-800 text-gray-300 rounded-lg hover:bg-gray-700 transition-all touch-manipulation">
                         {playerHook.selectedPlayerIds.size === playerHook.filteredPlayers.length && playerHook.filteredPlayers.length > 0 ? 'Deselect All' : 'Select All'}
                       </button>
-                      <button onClick={() => { const notifiedIds = playerHook.filteredPlayers.filter(playerHook.isNotified).map(p => p.id); playerHook.setSelectedPlayerIds(new Set(notifiedIds)); }} className="flex-1 py-2 text-sm bg-yellow-900/30 text-yellow-500 border border-yellow-800 rounded-lg hover:bg-yellow-900/50 transition-all touch-manipulation">Notified Only (!)</button>
                     </div>
                     
                     <input type="text" placeholder="Search players..." value={playerHook.searchQuery} onChange={e => playerHook.setSearchQuery(e.target.value)} className="w-full bg-gray-800 border-gray-700 rounded-lg px-4 py-2.5 text-white text-sm" />
@@ -268,7 +264,7 @@ const CoachDashboard = () => {
                             {playerHook.selectedPlayerIds.has(p.id) && <Check size={12} className="text-black" />}
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="text-sm font-medium text-white flex items-center gap-1.5">{p.name} {playerHook.isNotified(p) && <span className="w-4 h-4 bg-yellow-500 text-black text-[9px] font-bold rounded-full inline-flex items-center justify-center animate-pulse">!</span>}</p>
+                            <p className="text-sm font-medium text-white flex items-center gap-1.5">{p.name}</p>
                             <p className="text-xs text-gray-500">{p.phone || 'No phone'} · {p.attendedClasses} classes</p>
                           </div>
                           <span className="text-xs text-primary bg-primary/10 px-2 py-0.5 rounded-full flex-shrink-0">{p.program}</span>
