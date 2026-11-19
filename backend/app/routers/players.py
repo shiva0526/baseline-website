@@ -38,6 +38,7 @@ def list_players(
     # Current week range (Monday to Sunday)
     start_of_week = today - timedelta(days=today.weekday())
     end_of_week = start_of_week + timedelta(days=6)
+    is_current_month = (target_year == today.year and target_month == today.month)
 
     for p in players:
         try:
@@ -56,8 +57,8 @@ def list_players(
                         if rec_date.year == target_year and rec_date.month == target_month:
                             attended_count_month += 1
                         
-                        # Weekly count: within the current active week
-                        if start_of_week <= rec_date <= end_of_week:
+                        # Weekly count: only calculated when viewing the current active month
+                        if is_current_month and (start_of_week <= rec_date <= end_of_week):
                             weekly_attendance += 1
 
             result.append({

@@ -44,7 +44,11 @@ export function useAttendance(players: Player[], setPlayers: React.Dispatch<Reac
     const selectedDateObj = calendarDates.find((d) => d.fullDate === selectedDate);
     if (selectedDateObj?.isDisabled) return;
 
-    if (checked) {
+    const isCurrentMonth =
+      currentMonth.getFullYear() === new Date().getFullYear() &&
+      currentMonth.getMonth() === new Date().getMonth();
+
+    if (checked && isCurrentMonth) {
       const player = players.find(p => p.id === playerId);
       if (player) {
         const limit = player.program === '4-Day' ? 4 : 2;
@@ -112,6 +116,8 @@ export function useAttendance(players: Player[], setPlayers: React.Dispatch<Reac
     setCurrentMonth(prev => {
       const newMonth = new Date(prev);
       newMonth.setMonth(prev.getMonth() + (direction === 'next' ? 1 : -1));
+      const m = String(newMonth.getMonth() + 1).padStart(2, '0');
+      setSelectedDate(`${newMonth.getFullYear()}-${m}-01`);
       return newMonth;
     });
   };

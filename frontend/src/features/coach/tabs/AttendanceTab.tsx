@@ -158,8 +158,9 @@ const AttendanceTab = ({
           <div className="space-y-2 lg:space-y-3 max-h-[60vh] lg:max-h-[500px] overflow-y-auto text-white pb-28 lg:pb-0">
             <input type="text" placeholder="Search..." value={searchQuery} onChange={e => setSearchQuery(e.target.value)} className="w-full bg-gray-800 border-gray-700 rounded-lg px-4 py-2.5 lg:py-2 mb-3 lg:mb-4 text-white text-base lg:text-sm" />
             {filteredPlayers.map(p => {
+              const isCurrentMonth = currentMonth.getFullYear() === new Date().getFullYear() && currentMonth.getMonth() === new Date().getMonth();
               const weeklyLimit = p.program === '4-Day' ? 4 : 2;
-              const isOver = p.weeklyAttendance >= weeklyLimit;
+              const isOver = isCurrentMonth && (p.weeklyAttendance >= weeklyLimit);
               const isPresent = attendance[selectedDate]?.[p.id] || false;
               const isDisabled = calendarDates.find(d => d.fullDate === selectedDate)?.isDisabled;
 
@@ -188,7 +189,8 @@ const AttendanceTab = ({
                         {isOver && <span className="text-xs text-yellow-500 font-bold">⚠ Limit</span>}
                       </div>
                       <p className="text-xs text-gray-500 mt-0.5">
-                        {p.attendedClasses} classes ({currentMonth.toLocaleDateString('en-US', { month: 'short' })}) · {p.weeklyAttendance} this week
+                        {p.attendedClasses} classes ({currentMonth.toLocaleDateString('en-US', { month: 'short' })})
+                        {isCurrentMonth ? ` · ${p.weeklyAttendance} this week` : ''}
                       </p>
                     </div>
                     <div className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 transition-all ${
@@ -213,7 +215,7 @@ const AttendanceTab = ({
                         <div className="flex gap-3 text-xs text-gray-400">
                           <span className="text-primary">{p.program}</span>
                           <span>• {p.batch || 'Batch 1'}</span>
-                          <span className={isOver ? "text-yellow-500 font-bold" : ""}>• Week: {p.weeklyAttendance}</span>
+                          {isCurrentMonth && <span className={isOver ? "text-yellow-500 font-bold" : ""}>• Week: {p.weeklyAttendance}</span>}
                           <span>• {currentMonth.toLocaleDateString('en-US', { month: 'short' })}: {p.attendedClasses} classes</span>
                         </div>
                       </div>
