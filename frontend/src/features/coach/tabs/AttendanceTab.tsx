@@ -4,6 +4,7 @@ import { TabsContent } from '@/components/ui/tabs';
 import { Switch } from '@/components/ui/switch';
 import { motion } from 'framer-motion';
 import type { Player } from '@/types/coach';
+import { isDateDisabled, shiftDays } from '../hooks/useAttendance';
 
 interface CalendarDate {
   date: number;
@@ -44,12 +45,36 @@ const AttendanceTab = ({
 }: AttendanceTabProps) => {
   const weekDates = getWeekDates(selectedDate);
 
+  // Derive active month label directly from selectedDate (e.g. "Sep", "Oct", "Nov")
+  const activeMonthLabel = (() => {
+    const parts = selectedDate.split('-');
+    if (parts.length >= 2) {
+      const y = Number(parts[0]);
+      const m = Number(parts[1]);
+      if (y && m) {
+        return new Date(y, m - 1, 1).toLocaleDateString('en-US', { month: 'short' });
+      }
+    }
+    return currentMonth.toLocaleDateString('en-US', { month: 'short' });
+  })();
+
+  const isCurrentMonthView = (() => {
+    const parts = selectedDate.split('-');
+    const now = new Date();
+    if (parts.length >= 2) {
+      return Number(parts[0]) === now.getFullYear() && Number(parts[1]) === (now.getMonth() + 1);
+    }
+    return currentMonth.getFullYear() === now.getFullYear() && currentMonth.getMonth() === now.getMonth();
+  })();
+
   // Derive the displayed week label from the week dates
   const weekStart = weekDates[0];
   const weekEnd = weekDates[6];
   const weekLabel = (() => {
-    const s = new Date(weekStart.fullDate + 'T00:00:00');
-    const e = new Date(weekEnd.fullDate + 'T00:00:00');
+    const [sy, sm, sd] = weekStart.fullDate.split('-').map(Number);
+    const [ey, em, ed] = weekEnd.fullDate.split('-').map(Number);
+    const s = new Date(sy, sm - 1, sd);
+    const e = new Date(ey, em - 1, ed);
     const sMonth = s.toLocaleDateString('en-US', { month: 'short' });
     const eMonth = e.toLocaleDateString('en-US', { month: 'short' });
     if (sMonth === eMonth) return `${sMonth} ${s.getDate()} – ${e.getDate()}`;
@@ -67,16 +92,26 @@ const AttendanceTab = ({
         </div>
         <div className="p-4 sm:p-6">
 
-          {/* MOBILE: Week label + compact week grid */}
+          {/* MOBILE: Month Navigation + Week label + compact week grid */}
           <div className="lg:hidden">
-            <p className="text-center text-sm text-gray-400 mb-2 font-medium">{weekLabel}</p>
+            <div className="flex items-center justify-between mb-3 px-1">
+              <div className="flex items-center gap-1">
+                <Button variant="ghost" size="sm" className="h-8 w-8 p-0" onClick={() => navigateMonth('prev')}>
+                  <ChevronLeft size={16} />
+                </Button>
+                <h3 className="text-sm font-semibold text-white">
+                  {currentMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+                </h3>
+                <Button variant="ghost" size="sm" className="h-8 w-8 p-0" onClick={() => navigateMonth('next')}>
+                  <ChevronRight size={16} />
+                </Button>
+              </div>
+              <span className="text-xs text-gray-400 font-medium">{weekLabel}</span>
+            </div>
+
             <div className="flex items-center gap-1 mb-4">
               <Button variant="ghost" size="sm" className="flex-shrink-0 h-10 w-10 p-0"
-                onClick={() => {
-                  const d = new Date(selectedDate + 'T00:00:00');
-                  d.setDate(d.getDate() - 7);
-                  setSelectedDate(d.toISOString().split('T')[0]);
-                }}>
+                onClick={() => setSelectedDate(shiftDays(selectedDate, -7))}>
                 <ChevronLeft size={18} />
               </Button>
 
@@ -103,11 +138,13 @@ const AttendanceTab = ({
 
               <Button variant="ghost" size="sm" className="flex-shrink-0 h-10 w-10 p-0"
                 onClick={() => {
-                  const d = new Date(selectedDate + 'T00:00:00');
-                  d.setDate(d.getDate() + 7);
-                  const today = new Date();
-                  today.setDate(today.getDate() + 3);
-                  if (d <= today) setSelectedDate(d.toISOString().split('T')[0]);
+                  const nextDate = shiftDays(selectedDate, 7);
+                  const maxDate = new Date();
+                  maxDate.setDate(maxDate.getDate() + 3);
+                  const [y, m, d] = nextDate.split('-').map(Number);
+                  if (new Date(y, m - 1, d) <= maxDate) {
+                    setSelectedDate(nextDate);
+                  }
                 }}>
                 <ChevronRight size={18} />
               </Button>
@@ -158,9 +195,8 @@ const AttendanceTab = ({
           <div className="space-y-2 lg:space-y-3 max-h-[60vh] lg:max-h-[500px] overflow-y-auto text-white pb-28 lg:pb-0">
             <input type="text" placeholder="Search..." value={searchQuery} onChange={e => setSearchQuery(e.target.value)} className="w-full bg-gray-800 border-gray-700 rounded-lg px-4 py-2.5 lg:py-2 mb-3 lg:mb-4 text-white text-base lg:text-sm" />
             {filteredPlayers.map(p => {
-              const isCurrentMonth = currentMonth.getFullYear() === new Date().getFullYear() && currentMonth.getMonth() === new Date().getMonth();
               const isPresent = attendance[selectedDate]?.[p.id] || false;
-              const isDisabled = calendarDates.find(d => d.fullDate === selectedDate)?.isDisabled;
+              const isDisabled = isDateDisabled(selectedDate);
 
               return (
                 <div key={p.id}>
@@ -186,8 +222,8 @@ const AttendanceTab = ({
                         <span className="text-xs text-gray-400">{p.batch}</span>
                       </div>
                       <p className="text-xs text-gray-500 mt-0.5">
-                        {p.attendedClasses} classes ({currentMonth.toLocaleDateString('en-US', { month: 'short' })})
-                        {isCurrentMonth ? ` · ${p.weeklyAttendance} this week` : ''}
+                        {p.attendedClasses} classes ({activeMonthLabel})
+                        {isCurrentMonthView ? ` · ${p.weeklyAttendance} this week` : ''}
                       </p>
                     </div>
                     <div className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 transition-all ${
@@ -212,8 +248,8 @@ const AttendanceTab = ({
                         <div className="flex gap-3 text-xs text-gray-400">
                           <span className="text-primary">{p.program}</span>
                           <span>• {p.batch || 'Batch 1'}</span>
-                          {isCurrentMonth && <span>• Week: {p.weeklyAttendance}</span>}
-                          <span>• {currentMonth.toLocaleDateString('en-US', { month: 'short' })}: {p.attendedClasses} classes</span>
+                          {isCurrentMonthView && <span>• Week: {p.weeklyAttendance}</span>}
+                          <span>• {activeMonthLabel}: {p.attendedClasses} classes</span>
                         </div>
                       </div>
                     </div>

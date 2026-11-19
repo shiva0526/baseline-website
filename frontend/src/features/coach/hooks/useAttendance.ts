@@ -4,25 +4,56 @@ import { getAttendance, updateAttendance, downloadAttendanceReport } from '@/api
 import { getPlayers } from '@/api/players';
 import type { Player } from '@/types/coach';
 
+export const formatLocalYmd = (d: Date): string => {
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${d.getFullYear()}-${m}-${day}`;
+};
+
+export const shiftDays = (baseStr: string, days: number): string => {
+  const [y, m, d] = baseStr.split('-').map(Number);
+  const dateObj = new Date(y, m - 1, d + days);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${dateObj.getFullYear()}-${pad(dateObj.getMonth() + 1)}-${pad(dateObj.getDate())}`;
+};
+
+export const isDateDisabled = (dateStr: string): boolean => {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const targetDate = new Date(y, m - 1, d);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const daysDiff = Math.ceil((targetDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+  return targetDate > today && daysDiff > 3;
+};
+
 export function useAttendance(players: Player[], setPlayers: React.Dispatch<React.SetStateAction<Player[]>>) {
   const { toast } = useToast();
 
-  const [selectedDate, setSelectedDate] = useState<string>(new Date().toISOString().split('T')[0]);
-  const [currentMonth, setCurrentMonth] = useState(new Date());
+  const [selectedDate, setSelectedDate] = useState<string>(() => formatLocalYmd(new Date()));
+  const [currentMonth, setCurrentMonth] = useState<Date>(() => new Date());
   const [attendance, setAttendance] = useState<Record<string, Record<number, boolean>>>({});
   const [unsavedDates, setUnsavedDates] = useState<Record<string, boolean>>({});
   const [attendanceLoading, setAttendanceLoading] = useState(false);
+
+  // Sync currentMonth whenever selectedDate's month/year changes (e.g. mobile week swipe / date tap)
+  useEffect(() => {
+    if (!selectedDate) return;
+    const parts = selectedDate.split('-');
+    if (parts.length < 2) return;
+    const y = Number(parts[0]);
+    const m = Number(parts[1]);
+    if (!y || !m) return;
+
+    if (currentMonth.getFullYear() !== y || currentMonth.getMonth() + 1 !== m) {
+      setCurrentMonth(new Date(y, m - 1, 1));
+    }
+  }, [selectedDate, currentMonth]);
 
   const getCalendarDates = () => {
     const year = currentMonth.getFullYear();
     const month = currentMonth.getMonth();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const today = new Date();
-    const formatLocalYmd = (d: Date) => {
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${d.getFullYear()}-${m}-${day}`;
-    };
     const todayString = formatLocalYmd(today);
     const dates = [];
     for (let i = 1; i <= daysInMonth; i++) {
@@ -41,8 +72,7 @@ export function useAttendance(players: Player[], setPlayers: React.Dispatch<Reac
   const calendarDates = getCalendarDates();
 
   const handleAttendanceToggle = (playerId: number, checked: boolean) => {
-    const selectedDateObj = calendarDates.find((d) => d.fullDate === selectedDate);
-    if (selectedDateObj?.isDisabled) return;
+    if (isDateDisabled(selectedDate)) return;
 
     setAttendance((prev) => {
       const prevForDate = prev[selectedDate] || {};
@@ -51,11 +81,19 @@ export function useAttendance(players: Player[], setPlayers: React.Dispatch<Reac
     setUnsavedDates((prev) => ({ ...prev, [selectedDate]: true }));
   };
 
-  // Re-fetch monthly player attendance counts whenever month changes
+  // Re-fetch monthly player attendance counts whenever currentMonth changes
   useEffect(() => {
+    let active = true;
     const month = currentMonth.getMonth() + 1;
     const year = currentMonth.getFullYear();
-    getPlayers(month, year).then(setPlayers).catch(console.error);
+    getPlayers(month, year)
+      .then((data) => {
+        if (active) setPlayers(data);
+      })
+      .catch(console.error);
+    return () => {
+      active = false;
+    };
   }, [currentMonth, setPlayers]);
 
   useEffect(() => {
@@ -73,9 +111,10 @@ export function useAttendance(players: Player[], setPlayers: React.Dispatch<Reac
   const handleUpdateAttendance = async () => {
     try {
       await updateAttendance(selectedDate, attendance[selectedDate] || {});
-      const month = currentMonth.getMonth() + 1;
-      const year = currentMonth.getFullYear();
-      const updated = await getPlayers(month, year);
+      const [yStr, mStr] = selectedDate.split('-');
+      const y = Number(yStr) || currentMonth.getFullYear();
+      const m = Number(mStr) || (currentMonth.getMonth() + 1);
+      const updated = await getPlayers(m, y);
       setPlayers(updated);
       setUnsavedDates((prev) => ({ ...prev, [selectedDate]: false }));
       toast({ title: "Attendance Updated" });
@@ -99,39 +138,33 @@ export function useAttendance(players: Player[], setPlayers: React.Dispatch<Reac
 
   const navigateMonth = (direction: 'prev' | 'next') => {
     setCurrentMonth(prev => {
-      const newMonth = new Date(prev);
-      newMonth.setMonth(prev.getMonth() + (direction === 'next' ? 1 : -1));
+      const newMonth = new Date(prev.getFullYear(), prev.getMonth() + (direction === 'next' ? 1 : -1), 1);
       const m = String(newMonth.getMonth() + 1).padStart(2, '0');
       setSelectedDate(`${newMonth.getFullYear()}-${m}-01`);
       return newMonth;
     });
   };
 
-  const formatLocalYmd = (d: Date) => {
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${d.getFullYear()}-${m}-${day}`;
-  };
-
   const getWeekDates = (centerDate: string) => {
-    const center = new Date(centerDate + 'T00:00:00');
+    const [y, m, d] = centerDate.split('-').map(Number);
+    const center = new Date(y, m - 1, d);
     const day = center.getDay();
-    // Start from Monday
+    // Start from Monday (0 is Sunday)
     const monday = new Date(center);
     monday.setDate(center.getDate() - (day === 0 ? 6 : day - 1));
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     const todayStr = formatLocalYmd(today);
     return Array.from({ length: 7 }, (_, i) => {
-      const d = new Date(monday);
-      d.setDate(monday.getDate() + i);
-      const fullDate = formatLocalYmd(d);
-      const isFuture = d > today;
-      const daysDiff = Math.ceil((d.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+      const dateObj = new Date(monday);
+      dateObj.setDate(monday.getDate() + i);
+      const fullDate = formatLocalYmd(dateObj);
+      const isFuture = dateObj > today;
+      const daysDiff = Math.ceil((dateObj.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
       return {
-        date: d.getDate(),
+        date: dateObj.getDate(),
         fullDate,
-        dayName: d.toLocaleDateString('en-US', { weekday: 'short' }),
+        dayName: dateObj.toLocaleDateString('en-US', { weekday: 'short' }),
         isDisabled: isFuture && daysDiff > 3,
         isToday: fullDate === todayStr,
       };
