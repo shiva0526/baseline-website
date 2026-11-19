@@ -159,8 +159,6 @@ const AttendanceTab = ({
             <input type="text" placeholder="Search..." value={searchQuery} onChange={e => setSearchQuery(e.target.value)} className="w-full bg-gray-800 border-gray-700 rounded-lg px-4 py-2.5 lg:py-2 mb-3 lg:mb-4 text-white text-base lg:text-sm" />
             {filteredPlayers.map(p => {
               const isCurrentMonth = currentMonth.getFullYear() === new Date().getFullYear() && currentMonth.getMonth() === new Date().getMonth();
-              const weeklyLimit = p.program === '4-Day' ? 4 : 2;
-              const isOver = isCurrentMonth && (p.weeklyAttendance >= weeklyLimit);
               const isPresent = attendance[selectedDate]?.[p.id] || false;
               const isDisabled = calendarDates.find(d => d.fullDate === selectedDate)?.isDisabled;
 
@@ -186,7 +184,6 @@ const AttendanceTab = ({
                         <span className="text-xs text-primary">{p.program}</span>
                         <span className="text-xs text-gray-500">·</span>
                         <span className="text-xs text-gray-400">{p.batch}</span>
-                        {isOver && <span className="text-xs text-yellow-500 font-bold">⚠ Limit</span>}
                       </div>
                       <p className="text-xs text-gray-500 mt-0.5">
                         {p.attendedClasses} classes ({currentMonth.toLocaleDateString('en-US', { month: 'short' })})
@@ -215,7 +212,7 @@ const AttendanceTab = ({
                         <div className="flex gap-3 text-xs text-gray-400">
                           <span className="text-primary">{p.program}</span>
                           <span>• {p.batch || 'Batch 1'}</span>
-                          {isCurrentMonth && <span className={isOver ? "text-yellow-500 font-bold" : ""}>• Week: {p.weeklyAttendance}</span>}
+                          {isCurrentMonth && <span>• Week: {p.weeklyAttendance}</span>}
                           <span>• {currentMonth.toLocaleDateString('en-US', { month: 'short' })}: {p.attendedClasses} classes</span>
                         </div>
                       </div>

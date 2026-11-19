@@ -44,21 +44,6 @@ export function useAttendance(players: Player[], setPlayers: React.Dispatch<Reac
     const selectedDateObj = calendarDates.find((d) => d.fullDate === selectedDate);
     if (selectedDateObj?.isDisabled) return;
 
-    const isCurrentMonth =
-      currentMonth.getFullYear() === new Date().getFullYear() &&
-      currentMonth.getMonth() === new Date().getMonth();
-
-    if (checked && isCurrentMonth) {
-      const player = players.find(p => p.id === playerId);
-      if (player) {
-        const limit = player.program === '4-Day' ? 4 : 2;
-        if (player.weeklyAttendance >= limit) {
-          const confirm = window.confirm(`⚠️ WARNING: Limit Reached\n${player.name} attended ${player.weeklyAttendance} classes this week.\nAdd extra class?`);
-          if (!confirm) return;
-        }
-      }
-    }
-
     setAttendance((prev) => {
       const prevForDate = prev[selectedDate] || {};
       return { ...prev, [selectedDate]: { ...prevForDate, [playerId]: checked } };
