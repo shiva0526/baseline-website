@@ -64,13 +64,13 @@ const Programs = () => {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="pt-32 pb-16 bg-gradient-to-b from-gray-900 to-black">
+      <section className="pt-24 sm:pt-32 pb-12 sm:pb-16 bg-gradient-to-b from-gray-900 to-black">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-display font-bold mb-6">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-4 sm:mb-6">
               Training <span className="gradient-text">Programs</span>
             </h1>
-            <p className="text-xl text-gray-300">
+            <p className="text-base sm:text-xl text-gray-300">
               Select the program that aligns with your goals, availability, and commitment level.
             </p>
           </div>
@@ -80,35 +80,35 @@ const Programs = () => {
       {/* Programs Comparison */}
       <section className="section-padding">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {programDetails.map((program) => (
               <div
                 key={program.id}
                 className={`rounded-lg overflow-hidden ${program.featured
-                    ? 'border-2 border-baseline-yellow animate-glow relative -mt-4'
+                    ? 'border-2 border-baseline-yellow animate-glow relative lg:-mt-4'
                     : 'border border-gray-800'
                   }`}
               >
                 {program.featured && (
-                  <div className="absolute top-0 right-0 bg-baseline-yellow text-black font-semibold px-4 py-1 rounded-bl-lg">
+                  <div className="absolute top-0 right-0 bg-baseline-yellow text-black font-semibold px-3 sm:px-4 py-1 rounded-bl-lg text-xs sm:text-sm">
                     Popular
                   </div>
                 )}
 
-                <div className="p-8 bg-gray-900">
-                  <h3 className="text-2xl font-bold text-white mb-4">{program.title}</h3>
+                <div className="p-6 sm:p-8 bg-gray-900">
+                  <h3 className={`text-xl sm:text-2xl font-bold text-white mb-4 ${program.featured ? 'pr-20' : ''}`}>{program.title}</h3>
                   <div className="flex items-end mb-4">
-                    <span className="text-4xl font-display font-bold text-baseline-yellow">{program.price}</span>
-                    <span className="text-gray-400 ml-1">{program.period}</span>
+                    <span className="text-3xl sm:text-4xl font-display font-bold text-baseline-yellow">{program.price}</span>
+                    <span className="text-gray-400 ml-1 text-sm sm:text-base">{program.period}</span>
                   </div>
 
-                  <p className="text-gray-300 mb-6">
+                  <p className="text-sm sm:text-base text-gray-300 mb-6">
                     {program.description}
                   </p>
 
                   <div className="mb-8">
                     <div className="font-semibold text-white mb-3">What's included:</div>
-                    <ul className="space-y-3">
+                    <ul className="space-y-3 text-sm sm:text-base">
                       {program.features.map((feature, idx) => (
                         <li key={idx} className="flex items-start">
                           <Check className="text-baseline-yellow mr-2 flex-shrink-0 mt-1" size={16} />
@@ -120,12 +120,12 @@ const Programs = () => {
 
                   <div className="mb-6">
                     <div className="font-semibold text-white mb-2">Ideal for:</div>
-                    <p className="text-gray-300">{program.ideal}</p>
+                    <p className="text-sm sm:text-base text-gray-300">{program.ideal}</p>
                   </div>
 
                   <Link
                     to="/schedule"
-                    className={`w-full text-center py-3 px-6 rounded-md font-semibold transition-all duration-300 ${program.featured
+                    className={`block w-full text-center py-3 px-6 rounded-md font-semibold transition-all duration-300 ${program.featured
                         ? 'bg-baseline-yellow text-black hover:bg-opacity-90'
                         : 'bg-transparent border-2 border-baseline-yellow text-baseline-yellow hover:bg-baseline-yellow hover:text-black'
                       }`}
@@ -143,7 +143,7 @@ const Programs = () => {
       <section className="section-padding bg-gradient-to-b from-gray-900 to-black">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-center mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-center mb-8 sm:mb-12">
               Frequently Asked <span className="gradient-text">Questions</span>
             </h2>
 

@@ -84,44 +84,44 @@ const AttendanceTab = ({
   return (
     <TabsContent value="attendance" className="space-y-4 lg:space-y-6">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-gray-900/80 rounded-xl border border-gray-700/50 overflow-hidden">
-        <div className="bg-primary/90 px-4 sm:px-6 py-3 flex justify-between items-center">
+        <div className="bg-primary/90 px-4 sm:px-6 py-3 flex justify-between items-center gap-2">
           <h2 className="text-lg sm:text-xl font-bold text-white">Attendance</h2>
-          <Button onClick={handleDownloadReport} variant="outline" size="sm" className="bg-transparent border-white/20 text-white hover:bg-white/10">
-            <Download className="h-4 w-4 mr-1 sm:mr-2" /> <span className="hidden sm:inline">Report</span>
+          <Button onClick={handleDownloadReport} variant="outline" size="sm" className="bg-transparent border-white/20 text-white hover:bg-white/10 min-h-[38px]" title={`Download report for ${selectedDate}`}>
+            <Download className="h-4 w-4 mr-1.5 sm:mr-2" /> <span className="text-xs sm:text-sm">Report</span>
           </Button>
         </div>
-        <div className="p-4 sm:p-6">
+        <div className="p-3 sm:p-6">
 
           {/* MOBILE: Month Navigation + Week label + compact week grid */}
           <div className="lg:hidden">
-            <div className="flex items-center justify-between mb-3 px-1">
-              <div className="flex items-center gap-1">
-                <Button variant="ghost" size="sm" className="h-8 w-8 p-0" onClick={() => navigateMonth('prev')}>
+            <div className="flex items-center justify-between mb-3 px-1 gap-2">
+              <div className="flex items-center gap-1 min-w-0">
+                <Button variant="ghost" size="sm" className="h-8 w-8 p-0 flex-shrink-0" onClick={() => navigateMonth('prev')}>
                   <ChevronLeft size={16} />
                 </Button>
-                <h3 className="text-sm font-semibold text-white">
+                <h3 className="text-sm font-semibold text-white truncate">
                   {currentMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
                 </h3>
-                <Button variant="ghost" size="sm" className="h-8 w-8 p-0" onClick={() => navigateMonth('next')}>
+                <Button variant="ghost" size="sm" className="h-8 w-8 p-0 flex-shrink-0" onClick={() => navigateMonth('next')}>
                   <ChevronRight size={16} />
                 </Button>
               </div>
-              <span className="text-xs text-gray-400 font-medium">{weekLabel}</span>
+              <span className="text-xs text-gray-400 font-medium flex-shrink-0">{weekLabel}</span>
             </div>
 
-            <div className="flex items-center gap-1 mb-4">
-              <Button variant="ghost" size="sm" className="flex-shrink-0 h-10 w-10 p-0"
+            <div className="flex items-center gap-0.5 sm:gap-1 mb-4">
+              <Button variant="ghost" size="sm" className="flex-shrink-0 h-9 w-7 sm:h-10 sm:w-10 p-0"
                 onClick={() => setSelectedDate(shiftDays(selectedDate, -7))}>
                 <ChevronLeft size={18} />
               </Button>
 
-              <div className="grid grid-cols-7 gap-1 flex-1">
+              <div className="grid grid-cols-7 gap-0.5 sm:gap-1 flex-1 min-w-0">
                 {weekDates.map((d) => (
                   <button
                     key={d.fullDate}
                     disabled={d.isDisabled}
                     onClick={() => !d.isDisabled && setSelectedDate(d.fullDate)}
-                    className={`flex flex-col items-center py-2 px-1 rounded-xl text-center transition-all touch-manipulation
+                    className={`flex flex-col items-center py-1.5 sm:py-2 px-0.5 sm:px-1 rounded-lg sm:rounded-xl text-center transition-all touch-manipulation min-w-0
                       ${selectedDate === d.fullDate
                         ? 'bg-primary text-black font-bold'
                         : d.isToday
@@ -130,13 +130,13 @@ const AttendanceTab = ({
                       ${d.isDisabled ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'}
                     `}
                   >
-                    <span className="text-[10px] uppercase tracking-wide">{d.dayName.slice(0, 3)}</span>
-                    <span className="text-base font-bold leading-tight">{d.date}</span>
+                    <span className="text-[9px] sm:text-[10px] uppercase tracking-tight sm:tracking-wide">{d.dayName.slice(0, 3)}</span>
+                    <span className="text-sm sm:text-base font-bold leading-tight">{d.date}</span>
                   </button>
                 ))}
               </div>
 
-              <Button variant="ghost" size="sm" className="flex-shrink-0 h-10 w-10 p-0"
+              <Button variant="ghost" size="sm" className="flex-shrink-0 h-9 w-7 sm:h-10 sm:w-10 p-0"
                 onClick={() => {
                   const nextDate = shiftDays(selectedDate, 7);
                   const maxDate = new Date();
@@ -172,12 +172,12 @@ const AttendanceTab = ({
           </div>
 
           {/* Batch Filter Bar */}
-          <div className="flex gap-2 mb-4">
+          <div className="flex flex-wrap items-center gap-2 mb-4">
             {(['All', 'Batch 1', 'Batch 2'] as const).map(batch => (
               <button
                 key={batch}
                 onClick={() => setSelectedBatch(batch)}
-                className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-medium transition-all touch-manipulation
+                className={`flex-1 sm:flex-none px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all touch-manipulation min-h-[40px]
                   ${selectedBatch === batch
                     ? 'bg-primary text-black'
                     : 'bg-gray-800 text-gray-400 hover:text-white hover:bg-gray-700'
@@ -186,7 +186,7 @@ const AttendanceTab = ({
                 {batch}
               </button>
             ))}
-            <span className="ml-auto text-xs text-gray-500 self-center hidden sm:inline">
+            <span className="ml-auto text-xs text-gray-500 self-center">
               {filteredPlayers.length} players
             </span>
           </div>
@@ -202,20 +202,29 @@ const AttendanceTab = ({
                 <div key={p.id}>
                   {/* MOBILE: Full card tap target */}
                   <div
-                    className={`lg:hidden flex items-center gap-3 p-4 rounded-xl border transition-all cursor-pointer touch-manipulation active:scale-[0.98] ${
+                    className={`lg:hidden flex items-center gap-3 p-3 sm:p-4 rounded-xl border transition-all cursor-pointer touch-manipulation active:scale-[0.98] ${
                       isPresent
                         ? 'bg-primary/10 border-primary/40'
                         : 'bg-gray-800/40 border-gray-700/50'
                     }`}
                     onClick={() => !isDisabled && handleAttendanceToggle(p.id, !isPresent)}
                   >
-                    <div className="w-11 h-11 bg-gray-700 rounded-full flex items-center justify-center flex-shrink-0 overflow-hidden">
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 bg-gray-700 rounded-full flex items-center justify-center flex-shrink-0 overflow-hidden">
                       {p.avatar
                         ? <img src={p.avatar} className="w-full h-full object-cover" alt="" />
                         : <User size={20} className="text-gray-400" />}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="font-semibold text-white truncate">{p.name}</p>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedPlayer(p);
+                        }}
+                        className="font-semibold text-white hover:text-primary truncate block max-w-full text-left"
+                      >
+                        {p.name}
+                      </button>
                       <div className="flex items-center gap-2 mt-0.5">
                         <span className="text-xs text-primary">{p.program}</span>
                         <span className="text-xs text-gray-500">·</span>

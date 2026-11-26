@@ -136,17 +136,17 @@ const Tournaments = () => {
     <div className="min-h-screen bg-black text-white flex flex-col">
       <Navbar />
       
-      <div className="flex-1 pt-24 pb-16 px-4">
+      <div className="flex-1 pt-24 sm:pt-28 pb-12 sm:pb-16 px-4">
         <div className="container mx-auto max-w-5xl">
-          <div className="text-center mb-12">
+          <div className="text-center mb-10 sm:mb-12">
             <h1 className="text-3xl md:text-4xl font-bold mb-4">BaseLine Elite Tournaments</h1>
-            <p className="text-gray-400 max-w-2xl mx-auto">
+            <p className="text-sm sm:text-base text-gray-400 max-w-2xl mx-auto">
               Join our competitive basketball tournaments and showcase your skills. Our tournaments are designed to provide a professional competitive environment for players of all levels.
             </p>
           </div>
           
           {/* Upcoming Tournaments */}
-          <section className="mb-16">
+          <section className="mb-12 sm:mb-16">
             <h2 className="text-2xl font-bold mb-6 gradient-text text-center">Upcoming Tournaments</h2>
             
             {isLoading ? (
@@ -154,11 +154,11 @@ const Tournaments = () => {
                 <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-baseline-yellow"></div>
               </div>
             ) : upcomingTournaments.length > 0 ? (
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
                 {upcomingTournaments.map(tournament => (
                   <div key={tournament.id} className="bg-gray-900 rounded-lg overflow-hidden border border-gray-800 shadow-xl">
-                    <div className="p-6">
-                      <h3 className="text-2xl font-bold mb-2">{tournament.title}</h3>
+                    <div className="p-5 sm:p-6">
+                      <h3 className="text-xl sm:text-2xl font-bold mb-2">{tournament.title}</h3>
                       
                       <div className="flex flex-wrap gap-2 mb-4">
                         <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-baseline-yellow text-black">
@@ -172,27 +172,27 @@ const Tournaments = () => {
                         ))}
                       </div>
                       
-                      <p className="text-gray-300 mb-6">{tournament.description}</p>
+                      <p className="text-sm sm:text-base text-gray-300 mb-6">{tournament.description}</p>
                       
-                      <div className="grid grid-cols-1 gap-3 mb-6">
-                        <div className="flex items-center">
-                          <CalendarDays className="h-5 w-5 text-baseline-yellow mr-2" />
-                          <span>{formatDate(tournament.date)}</span>
+                      <div className="grid grid-cols-1 gap-3 mb-6 text-sm sm:text-base">
+                        <div className="flex items-start">
+                          <CalendarDays className="h-5 w-5 text-baseline-yellow mr-2 flex-shrink-0 mt-0.5" />
+                          <span className="break-words">{formatDate(tournament.date)}</span>
                         </div>
                         
-                        <div className="flex items-center">
-                          <MapPin className="h-5 w-5 text-baseline-yellow mr-2" />
-                          <span>{tournament.location}</span>
+                        <div className="flex items-start">
+                          <MapPin className="h-5 w-5 text-baseline-yellow mr-2 flex-shrink-0 mt-0.5" />
+                          <span className="break-words">{tournament.location}</span>
                         </div>
                         
-                        <div className="flex items-center">
-                          <Users className="h-5 w-5 text-baseline-yellow mr-2" />
+                        <div className="flex items-start">
+                          <Users className="h-5 w-5 text-baseline-yellow mr-2 flex-shrink-0 mt-0.5" />
                           <span>{tournament.matchType} Format</span>
                         </div>
                         
-                        <div className="flex items-center">
-                          <Clock className="h-5 w-5 text-baseline-yellow mr-2" />
-                          <span>Registration closes: {formatDate(tournament.registrationClose)}</span>
+                        <div className="flex items-start">
+                          <Clock className="h-5 w-5 text-baseline-yellow mr-2 flex-shrink-0 mt-0.5" />
+                          <span className="break-words">Registration closes: {formatDate(tournament.registrationClose)}</span>
                         </div>
                       </div>
                       
@@ -237,15 +237,15 @@ const Tournaments = () => {
                       <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-700 text-gray-200">
                         {tournament.matchType}
                       </span>
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-700 text-gray-200">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-700 text-gray-200 max-w-full">
                         {formatDate(tournament.date)}
                       </span>
                     </div>
                     
                     <p className="text-gray-400 text-sm mb-3">{tournament.description}</p>
                     
-                    <div className="flex items-center text-sm text-gray-500">
-                      <MapPin className="h-4 w-4 mr-1" />
+                    <div className="flex items-start text-sm text-gray-500">
+                      <MapPin className="h-4 w-4 mr-1 flex-shrink-0 mt-0.5" />
                       <span>{tournament.location}</span>
                     </div>
                   </div>
@@ -263,7 +263,7 @@ const Tournaments = () => {
       
       {/* Registration Modal */}
       {showRegistrationForm && selectedTournament && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-2 sm:p-4">
           <TournamentRegistrationForm
             tournament={selectedTournament!}
             onComplete={handleRegistrationComplete}

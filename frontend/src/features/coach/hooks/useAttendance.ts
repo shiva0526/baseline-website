@@ -123,15 +123,15 @@ export function useAttendance(players: Player[], setPlayers: React.Dispatch<Reac
 
   const handleDownloadReport = async () => {
     try {
-      const month = currentMonth.getMonth() + 1;
-      const year = currentMonth.getFullYear();
-      const blob = await downloadAttendanceReport(month, year);
+      const blob = await downloadAttendanceReport({ date: selectedDate });
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      const monthLabel = currentMonth.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }).replace(' ', '_');
-      link.setAttribute("download", `attendance_report_${monthLabel}.xlsx`);
-      document.body.appendChild(link); link.click(); link.remove();
+      link.setAttribute("download", `attendance_report_${selectedDate}.xlsx`);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
       toast({ title: "Report Downloaded" });
     } catch { toast({ title: "Download Failed", variant: "destructive" }); }
   };

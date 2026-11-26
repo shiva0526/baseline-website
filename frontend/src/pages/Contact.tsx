@@ -27,13 +27,13 @@ const Contact = () => {
       <Navbar />
       
       {/* Hero Section */}
-      <section className="pt-32 pb-16 bg-gradient-to-b from-gray-900 to-black">
+      <section className="pt-24 sm:pt-32 pb-12 sm:pb-16 bg-gradient-to-b from-gray-900 to-black">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-display font-bold mb-6">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-4 sm:mb-6">
               Get in <span className="gradient-text">Touch</span>
             </h1>
-            <p className="text-xl text-gray-300">
+            <p className="text-base sm:text-xl text-gray-300">
               Have questions or ready to join? We're here to help you take your game to the next level.
             </p>
           </div>
@@ -43,7 +43,7 @@ const Contact = () => {
       {/* Contact Details */}
       <section className="section-padding">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-12 md:mb-16">
             <div className="bg-gray-900 rounded-lg p-6 border border-gray-800 hover-scale">
               <div className="flex justify-center mb-4">
                 <div className="w-16 h-16 rounded-full bg-baseline-yellow flex items-center justify-center">
@@ -66,7 +66,7 @@ const Contact = () => {
                 </div>
               </div>
               <h3 className="text-xl font-bold text-center mb-2">Email Us</h3>
-              <p className="text-center text-gray-300">
+              <p className="text-center text-gray-300 break-all">
                 info@baselineacademy.com
               </p>
               <p className="text-center text-gray-300">
@@ -90,10 +90,10 @@ const Contact = () => {
             </div>
           </div>
           
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12">
             {/* Contact Form */}
             <div>
-              <h2 className="text-3xl font-display font-bold mb-6">
+              <h2 className="text-2xl sm:text-3xl font-display font-bold mb-6">
                 Send Us a <span className="gradient-text">Message</span>
               </h2>
               
@@ -142,7 +142,7 @@ const Contact = () => {
                 
                 <Button
                   type="submit"
-                  className="bg-baseline-yellow hover:bg-opacity-90 text-black font-semibold px-8 py-3 rounded-md flex items-center"
+                  className="w-full sm:w-auto justify-center bg-baseline-yellow hover:bg-opacity-90 text-black font-semibold px-8 py-3 rounded-md flex items-center"
                 >
                   Send Message <ArrowRight size={18} className="ml-2" />
                 </Button>
@@ -151,7 +151,7 @@ const Contact = () => {
             
             {/* Map and Location */}
             <div>
-              <h2 className="text-3xl font-display font-bold mb-6">
+              <h2 className="text-2xl sm:text-3xl font-display font-bold mb-6">
                 Visit Our <span className="gradient-text">Academy</span>
               </h2>
               
@@ -167,7 +167,7 @@ const Contact = () => {
                 </div>
               </div>
               
-              <div className="bg-gray-900 rounded-lg p-6 border border-gray-800">
+              <div className="bg-gray-900 rounded-lg p-5 sm:p-6 border border-gray-800">
                 <h3 className="font-bold text-xl mb-3">BaseLine Academy</h3>
                 <p className="text-gray-300 mb-4">
                   123 Basketball Court,<br />
@@ -177,7 +177,7 @@ const Contact = () => {
                 
                 <div className="border-t border-gray-700 pt-4 mt-4">
                   <h4 className="font-semibold mb-2">Training Hours</h4>
-                  <div className="grid grid-cols-2 gap-2 text-gray-300">
+                  <div className="grid grid-cols-2 gap-x-3 gap-y-2 text-sm sm:text-base text-gray-300">
                     <div>Monday - Friday:</div>
                     <div>8:00 AM - 9:00 PM</div>
                     

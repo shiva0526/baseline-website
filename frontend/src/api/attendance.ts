@@ -24,10 +24,23 @@ export const updateAttendance = async (date: string, attendance: AttendanceMap) 
   return res.data; // { status: "ok", date: "...", updated: N }
 };
 
-export const downloadAttendanceReport = async (month?: number, year?: number): Promise<Blob> => {
-  const params: Record<string, number> = {};
-  if (month) params.month = month;
-  if (year) params.year = year;
+export interface DownloadAttendanceReportOptions {
+  date?: string;
+  month?: number;
+  year?: number;
+  playerIds?: number[];
+}
+
+export const downloadAttendanceReport = async (
+  options: DownloadAttendanceReportOptions = {}
+): Promise<Blob> => {
+  const params: Record<string, string | number> = {};
+  if (options.date) params.date = options.date;
+  if (options.month) params.month = options.month;
+  if (options.year) params.year = options.year;
+  if (options.playerIds && options.playerIds.length > 0) {
+    params.player_ids = options.playerIds.join(",");
+  }
   const res = await axiosClient.get("/attendance/report", {
     params,
     responseType: "blob",

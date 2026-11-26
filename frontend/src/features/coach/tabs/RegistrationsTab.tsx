@@ -18,21 +18,21 @@ const RegistrationsTab = ({
   registrationsLoading, fetchRegistrationsForTournament, handleExportRegistrations,
 }: RegistrationsTabProps) => {
   return (
-    <TabsContent value="registrations" className="space-y-8">
-      <div className="bg-gray-900/40 p-6 rounded-xl border border-gray-800 shadow-2xl">
+    <TabsContent value="registrations" className="space-y-6 sm:space-y-8">
+      <div className="bg-gray-900/40 p-4 sm:p-6 rounded-xl border border-gray-800 shadow-2xl">
         <h2 className="text-xl font-bold mb-6 text-primary">Tournament Registrations</h2>
         {allTournaments.map(t => {
           const regs = registrationsByTournament[t.id] || [];
           return (
-            <div key={t.id} className="mb-8 p-6 border border-gray-700 rounded bg-gray-800/20">
-              <div className="flex justify-between items-center mb-4">
-                <div>
-                  <h3 className="text-lg font-bold">{t.title}</h3>
-                  <span className={`text-xs px-2 py-1 rounded border ${t.status === 'cancelled' ? 'bg-red-900/30 border-red-800 text-red-300' : 'bg-green-900/30 border-green-800 text-green-300'}`}>{t.status === 'cancelled' ? 'Cancelled' : 'Registration Open'}</span>
+            <div key={t.id} className="mb-6 sm:mb-8 p-4 sm:p-6 border border-gray-700 rounded bg-gray-800/20">
+              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-4">
+                <div className="min-w-0">
+                  <h3 className="text-lg font-bold break-words">{t.title}</h3>
+                  <span className={`inline-block mt-1 text-xs px-2 py-1 rounded border ${t.status === 'cancelled' ? 'bg-red-900/30 border-red-800 text-red-300' : 'bg-green-900/30 border-green-800 text-green-300'}`}>{t.status === 'cancelled' ? 'Cancelled' : 'Registration Open'}</span>
                 </div>
-                <div className="flex gap-2">
-                  <Button size="sm" variant="outline" onClick={() => fetchRegistrationsForTournament(t.id)} disabled={registrationsLoading[t.id]} className="bg-gray-800/50 border-gray-700 text-gray-300 hover:bg-gray-700">Refresh</Button>
-                  <Button size="sm" className="bg-primary text-black hover:bg-primary/90" onClick={() => handleExportRegistrations(t.id)} disabled={registrationsLoading[t.id]}><Download size={16} className="mr-2" /> Export CSV</Button>
+                <div className="flex flex-wrap gap-2 flex-shrink-0">
+                  <Button size="sm" variant="outline" onClick={() => fetchRegistrationsForTournament(t.id)} disabled={registrationsLoading[t.id]} className="bg-gray-800/50 border-gray-700 text-gray-300 hover:bg-gray-700 flex-1 sm:flex-none">Refresh</Button>
+                  <Button size="sm" className="bg-primary text-black hover:bg-primary/90 flex-1 sm:flex-none" onClick={() => handleExportRegistrations(t.id)} disabled={registrationsLoading[t.id]}><Download size={16} className="mr-2" /> Export CSV</Button>
                 </div>
               </div>
               {regs.length > 0 ? (

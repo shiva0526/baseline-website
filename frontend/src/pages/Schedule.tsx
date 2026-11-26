@@ -83,13 +83,13 @@ const Schedule = () => {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="pt-32 pb-16 bg-gradient-to-b from-gray-900 to-black">
+      <section className="pt-24 sm:pt-32 pb-12 sm:pb-16 bg-gradient-to-b from-gray-900 to-black">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-display font-bold mb-6">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-4 sm:mb-6">
               Book Your <span className="gradient-text">Training</span>
             </h1>
-            <p className="text-xl text-gray-300">
+            <p className="text-base sm:text-xl text-gray-300">
               Select your preferred program, schedule and complete your booking in a few simple steps.
             </p>
           </div>
@@ -99,10 +99,10 @@ const Schedule = () => {
       {/* Booking Section */}
       <section className="section-padding">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
             {/* Program Selection */}
             <div className="lg:col-span-1">
-              <div className="bg-gray-900 rounded-lg p-6 border border-gray-800 sticky top-24">
+              <div className="bg-gray-900 rounded-lg p-5 sm:p-6 border border-gray-800 lg:sticky lg:top-24">
                 <h2 className="text-2xl font-bold mb-6">Select Program</h2>
 
                 <div className="space-y-4">
@@ -239,14 +239,14 @@ const Schedule = () => {
 
                       <div className="border-t border-gray-700 pt-6">
                         <h3 className="font-semibold mb-3">Your Selection</h3>
-                        <div className="bg-gray-800 p-4 rounded-md mb-6">
-                          <div className="flex justify-between mb-2">
+                        <div className="bg-gray-800 p-4 rounded-md mb-6 space-y-2 text-sm sm:text-base">
+                          <div className="flex flex-wrap justify-between gap-2">
                             <span className="text-gray-300">Program:</span>
-                            <span className="font-medium">{batches.find(b => b.id === selectedBatch)?.title}</span>
+                            <span className="font-medium text-right">{batches.find(b => b.id === selectedBatch)?.title}</span>
                           </div>
-                          <div className="flex justify-between">
+                          <div className="flex flex-wrap justify-between gap-2">
                             <span className="text-gray-300">Schedule:</span>
-                            <span className="font-medium">
+                            <span className="font-medium text-right">
                               {selectedTime ? selectedTime.split('-')[0] + ' at ' + selectedTime.split('-')[1] : 'Not selected'}
                             </span>
                           </div>

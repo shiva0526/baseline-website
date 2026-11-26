@@ -11,12 +11,12 @@ const VideoSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-12 md:mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white mb-4 sm:mb-6">
             Training <span className="gradient-text">Highlights</span>
           </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+          <p className="text-base sm:text-xl text-gray-300 max-w-3xl mx-auto">
             Watch our players in action and see the transformation that happens at Baseline Elite.
           </p>
         </motion.div>
@@ -34,23 +34,23 @@ const VideoSection = () => {
                 <motion.div
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
-                  className="w-20 h-20 bg-baseline-yellow rounded-full flex items-center justify-center group-hover:bg-baseline-yellow/90 transition-colors duration-300"
+                  className="w-14 h-14 sm:w-20 sm:h-20 bg-baseline-yellow rounded-full flex items-center justify-center group-hover:bg-baseline-yellow/90 transition-colors duration-300 z-10"
                 >
-                  <Play size={32} className="text-black ml-1" fill="currentColor" />
+                  <Play className="w-6 h-6 sm:w-8 sm:h-8 text-black ml-1" fill="currentColor" />
                 </motion.div>
                 
                 {/* Placeholder for video thumbnail */}
                 <div className="absolute inset-0 bg-gradient-to-r from-gray-800 to-gray-700 opacity-50" />
-                <div className="absolute bottom-4 left-4 text-white">
-                  <p className="text-sm opacity-75">Training Highlights</p>
-                  <p className="font-semibold">Watch Our Players Excel</p>
+                <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 text-white">
+                  <p className="text-xs sm:text-sm opacity-75">Training Highlights</p>
+                  <p className="text-sm sm:text-base font-semibold">Watch Our Players Excel</p>
                 </div>
               </div>
             </div>
           </div>
           
           {/* Video Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 mt-6 sm:mt-8">
             {[1, 2, 3].map((item) => (
               <motion.div
                 key={item}

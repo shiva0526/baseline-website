@@ -39,13 +39,13 @@ const About = () => {
       <Navbar />
       
       {/* Hero Section */}
-      <section className="pt-32 pb-16 bg-gradient-to-b from-gray-900 to-black">
+      <section className="pt-24 sm:pt-32 pb-12 sm:pb-16 bg-gradient-to-b from-gray-900 to-black">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-display font-bold mb-6">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-4 sm:mb-6">
               About <span className="gradient-text">BaseLine</span> Academy
             </h1>
-            <p className="text-xl text-gray-300">
+            <p className="text-base sm:text-xl text-gray-300">
               Founded with a vision to transform basketball training in India through science, experience, and passion.
             </p>
           </div>
@@ -55,9 +55,9 @@ const About = () => {
       {/* Our Story */}
       <section className="section-padding bg-black">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div>
-              <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold mb-4 sm:mb-6">
                 Our <span className="gradient-text">Story</span>
               </h2>
               <p className="text-gray-300 mb-4">
@@ -82,19 +82,19 @@ const About = () => {
       </section>
       
       {/* Stats Counter */}
-      <section className="py-16 bg-gray-900">
+      <section className="py-12 sm:py-16 bg-gray-900">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
             {stats.map((stat, index) => (
               <div 
                 key={index}
                 ref={(el) => (statRefs.current[index] = el)}
                 className="text-center"
               >
-                <div className="text-4xl md:text-5xl font-display font-bold text-baseline-yellow mb-2">
+                <div className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-baseline-yellow mb-1 sm:mb-2">
                   {stat.value}
                 </div>
-                <div className="text-gray-300">
+                <div className="text-sm sm:text-base text-gray-300">
                   {stat.label}
                 </div>
               </div>
@@ -106,22 +106,22 @@ const About = () => {
       {/* Our Coaches */}
       <section className="section-padding bg-black">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">
+          <div className="text-center mb-10 sm:mb-12 md:mb-16">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold mb-4">
               Meet Our <span className="gradient-text">Coaches</span>
             </h2>
-            <p className="text-gray-300 max-w-2xl mx-auto">
+            <p className="text-sm sm:text-base text-gray-300 max-w-2xl mx-auto">
               Our coaching staff brings professional experience and a passion for developing players to their fullest potential.
             </p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
             {coaches.map((coach, index) => (
               <div 
                 key={index}
                 className="bg-gray-900 rounded-lg overflow-hidden border border-gray-800 hover-scale"
               >
-                <div className="h-72 overflow-hidden">
+                <div className="h-60 sm:h-72 overflow-hidden">
                   <img 
                     src={coach.image} 
                     alt={coach.name} 

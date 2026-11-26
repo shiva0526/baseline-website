@@ -133,13 +133,13 @@ const Gallery = () => {
       <Navbar />
       
       {/* Hero Section */}
-      <section className="pt-32 pb-16 bg-gradient-to-b from-gray-900 to-black">
+      <section className="pt-24 sm:pt-32 pb-12 sm:pb-16 bg-gradient-to-b from-gray-900 to-black">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-display font-bold mb-6">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-4 sm:mb-6">
               Media <span className="gradient-text">Gallery</span>
             </h1>
-            <p className="text-xl text-gray-300">
+            <p className="text-base sm:text-xl text-gray-300">
               Explore photos and videos from our training sessions, events, and player successes.
             </p>
           </div>
@@ -149,15 +149,15 @@ const Gallery = () => {
       {/* Photo Gallery */}
       <section className="section-padding">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-display font-bold mb-8">
+          <h2 className="text-2xl sm:text-3xl font-display font-bold mb-6 sm:mb-8">
             Photo <span className="gradient-text">Gallery</span>
           </h2>
           
           {/* Filters */}
-          <div className="flex flex-wrap gap-3 mb-8">
+          <div className="flex flex-wrap gap-2 sm:gap-3 mb-6 sm:mb-8">
             <button 
               onClick={() => setFilter('all')}
-              className={`px-4 py-2 rounded-full transition-all ${
+              className={`px-3.5 sm:px-4 py-2 text-sm sm:text-base rounded-full transition-all ${
                 filter === 'all' ? 'bg-baseline-yellow text-black' : 'bg-gray-800 text-white hover:bg-gray-700'
               }`}
             >
@@ -165,7 +165,7 @@ const Gallery = () => {
             </button>
             <button 
               onClick={() => setFilter('training')}
-              className={`px-4 py-2 rounded-full transition-all ${
+              className={`px-3.5 sm:px-4 py-2 text-sm sm:text-base rounded-full transition-all ${
                 filter === 'training' ? 'bg-baseline-yellow text-black' : 'bg-gray-800 text-white hover:bg-gray-700'
               }`}
             >
@@ -173,7 +173,7 @@ const Gallery = () => {
             </button>
             <button 
               onClick={() => setFilter('coaching')}
-              className={`px-4 py-2 rounded-full transition-all ${
+              className={`px-3.5 sm:px-4 py-2 text-sm sm:text-base rounded-full transition-all ${
                 filter === 'coaching' ? 'bg-baseline-yellow text-black' : 'bg-gray-800 text-white hover:bg-gray-700'
               }`}
             >
@@ -181,7 +181,7 @@ const Gallery = () => {
             </button>
             <button 
               onClick={() => setFilter('team')}
-              className={`px-4 py-2 rounded-full transition-all ${
+              className={`px-3.5 sm:px-4 py-2 text-sm sm:text-base rounded-full transition-all ${
                 filter === 'team' ? 'bg-baseline-yellow text-black' : 'bg-gray-800 text-white hover:bg-gray-700'
               }`}
             >
@@ -189,7 +189,7 @@ const Gallery = () => {
             </button>
             <button 
               onClick={() => setFilter('events')}
-              className={`px-4 py-2 rounded-full transition-all ${
+              className={`px-3.5 sm:px-4 py-2 text-sm sm:text-base rounded-full transition-all ${
                 filter === 'events' ? 'bg-baseline-yellow text-black' : 'bg-gray-800 text-white hover:bg-gray-700'
               }`}
             >
@@ -220,12 +220,12 @@ const Gallery = () => {
                 }
               }}
             >
-              <CarouselContent className="ml-0">
+              <CarouselContent className="-ml-2 sm:-ml-4">
                 {filteredImages.map((image, index) => (
-                  <CarouselItem key={index} className="pl-4 basis-3/4 md:basis-1/2">
+                  <CarouselItem key={index} className="pl-2 sm:pl-4 basis-full sm:basis-3/4 md:basis-1/2">
                     <div className="relative group overflow-hidden rounded-2xl shadow-2xl">
                       {/* Ken Burns Effect Container */}
-                      <div className="relative overflow-hidden h-96 md:h-[500px]">
+                      <div className="relative overflow-hidden h-64 sm:h-80 md:h-[500px]">
                         {/* Gradient Overlays */}
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10"></div>
                         <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/30 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
@@ -246,17 +246,17 @@ const Gallery = () => {
                         </div>
                         
                         {/* Floating Caption */}
-                        <div className="absolute bottom-0 left-0 right-0 p-8 z-20">
-                          <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                            <h3 className="text-white font-bold text-xl md:text-2xl mb-4 drop-shadow-lg">
+                        <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 md:p-8 z-20">
+                          <div className="transform translate-y-2 sm:translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <h3 className="text-white font-bold text-lg sm:text-xl md:text-2xl mb-2 sm:mb-4 drop-shadow-lg">
                               {image.alt}
                             </h3>
-                            <div className="flex items-center gap-3">
-                              <span className="inline-block px-4 py-2 bg-baseline-yellow/90 backdrop-blur-sm text-black text-sm rounded-full font-semibold capitalize shadow-lg">
+                            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                              <span className="inline-block px-3 py-1 sm:px-4 sm:py-2 bg-baseline-yellow/90 backdrop-blur-sm text-black text-xs sm:text-sm rounded-full font-semibold capitalize shadow-lg">
                                 {image.category}
                               </span>
                               <div className="w-2 h-2 rounded-full bg-white/60"></div>
-                              <span className="text-white/80 text-sm font-medium">
+                              <span className="text-white/80 text-xs sm:text-sm font-medium">
                                 Baseline Elite Academy
                               </span>
                             </div>
@@ -265,8 +265,8 @@ const Gallery = () => {
                         
                         {/* Hover Play Indicator */}
                         <div className="absolute top-4 right-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                          <div className="w-12 h-12 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center">
-                            <Play className="w-5 h-5 text-baseline-yellow ml-1" fill="currentColor" />
+                          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center">
+                            <Play className="w-4 h-4 sm:w-5 sm:h-5 text-baseline-yellow ml-1" fill="currentColor" />
                           </div>
                         </div>
                       </div>
@@ -276,12 +276,12 @@ const Gallery = () => {
               </CarouselContent>
               
               {/* Enhanced Navigation Buttons */}
-              <CarouselPrevious className="absolute left-8 top-1/2 -translate-y-1/2 w-14 h-14 bg-black/30 backdrop-blur-md border-2 border-baseline-yellow/50 text-baseline-yellow hover:bg-baseline-yellow hover:text-black hover:border-baseline-yellow transition-all duration-300 shadow-xl" />
-              <CarouselNext className="absolute right-8 top-1/2 -translate-y-1/2 w-14 h-14 bg-black/30 backdrop-blur-md border-2 border-baseline-yellow/50 text-baseline-yellow hover:bg-baseline-yellow hover:text-black hover:border-baseline-yellow transition-all duration-300 shadow-xl" />
+              <CarouselPrevious className="absolute left-2 sm:left-6 md:left-8 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-black/50 backdrop-blur-md border-2 border-baseline-yellow/50 text-baseline-yellow hover:bg-baseline-yellow hover:text-black hover:border-baseline-yellow transition-all duration-300 shadow-xl" />
+              <CarouselNext className="absolute right-2 sm:right-6 md:right-8 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-black/50 backdrop-blur-md border-2 border-baseline-yellow/50 text-baseline-yellow hover:bg-baseline-yellow hover:text-black hover:border-baseline-yellow transition-all duration-300 shadow-xl" />
             </Carousel>
             
             {/* Dynamic Progress Indicator */}
-            <div className="flex justify-center items-center mt-12 space-x-4">
+            <div className="flex flex-wrap justify-center items-center mt-8 sm:mt-10 md:mt-12 gap-3 sm:gap-4">
               <button
                 onClick={toggleAutoplay}
                 className="w-10 h-10 rounded-full bg-baseline-yellow/20 border-2 border-baseline-yellow/50 text-baseline-yellow hover:bg-baseline-yellow hover:text-black transition-all duration-300 flex items-center justify-center"
@@ -360,10 +360,10 @@ const Gallery = () => {
           className="fixed inset-0 z-50 bg-black/95 backdrop-blur-sm animate-fade-in"
           onClick={() => setSelectedImage(null)}
         >
-          <div className="relative w-full h-full flex items-center justify-center p-4">
+          <div className="relative w-full h-full flex items-center justify-center p-2 sm:p-4">
             {/* Close Button */}
             <button 
-              className="absolute top-6 right-6 z-50 w-12 h-12 bg-black/50 backdrop-blur-md border border-baseline-yellow/50 text-baseline-yellow hover:bg-baseline-yellow hover:text-black rounded-full flex items-center justify-center transition-all duration-300 shadow-xl"
+              className="absolute top-3 right-3 sm:top-6 sm:right-6 z-50 w-10 h-10 sm:w-12 sm:h-12 bg-black/60 backdrop-blur-md border border-baseline-yellow/50 text-baseline-yellow hover:bg-baseline-yellow hover:text-black rounded-full flex items-center justify-center transition-all duration-300 shadow-xl"
               onClick={() => setSelectedImage(null)}
             >
               <X size={20} />
@@ -377,7 +377,7 @@ const Gallery = () => {
                 const prevIndex = currentIndex > 0 ? currentIndex - 1 : images.length - 1;
                 setSelectedImage(images[prevIndex].src);
               }}
-              className="absolute left-6 top-1/2 -translate-y-1/2 z-50 w-12 h-12 bg-black/50 backdrop-blur-md border border-baseline-yellow/50 text-baseline-yellow hover:bg-baseline-yellow hover:text-black rounded-full flex items-center justify-center transition-all duration-300 shadow-xl"
+              className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-50 w-10 h-10 sm:w-12 sm:h-12 bg-black/60 backdrop-blur-md border border-baseline-yellow/50 text-baseline-yellow hover:bg-baseline-yellow hover:text-black rounded-full flex items-center justify-center transition-all duration-300 shadow-xl"
             >
               <ChevronLeft size={20} />
             </button>
@@ -389,24 +389,24 @@ const Gallery = () => {
                 const nextIndex = currentIndex < images.length - 1 ? currentIndex + 1 : 0;
                 setSelectedImage(images[nextIndex].src);
               }}
-              className="absolute right-6 top-1/2 -translate-y-1/2 z-50 w-12 h-12 bg-black/50 backdrop-blur-md border border-baseline-yellow/50 text-baseline-yellow hover:bg-baseline-yellow hover:text-black rounded-full flex items-center justify-center transition-all duration-300 shadow-xl"
+              className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-50 w-10 h-10 sm:w-12 sm:h-12 bg-black/60 backdrop-blur-md border border-baseline-yellow/50 text-baseline-yellow hover:bg-baseline-yellow hover:text-black rounded-full flex items-center justify-center transition-all duration-300 shadow-xl"
             >
               <ChevronRight size={20} />
             </button>
             
             {/* Enhanced Image Container */}
             <div 
-              className="relative max-w-6xl max-h-[85vh] w-full group cursor-zoom-in"
+              className="relative max-w-6xl max-h-[80vh] sm:max-h-[85vh] w-full group cursor-zoom-in"
               onClick={(e) => e.stopPropagation()}
             >
               <img 
                 src={selectedImage} 
                 alt="Enlarged view" 
-                className="w-full h-full object-contain animate-scale-in group-hover:scale-105 transition-transform duration-700 ease-out shadow-2xl"
+                className="w-full h-full max-h-[80vh] sm:max-h-[85vh] object-contain animate-scale-in group-hover:scale-105 transition-transform duration-700 ease-out shadow-2xl"
               />
               
               {/* Image Info Overlay */}
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 sm:p-6 transform translate-y-2 sm:translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                 {(() => {
                   const imageData = images.find(img => img.src === selectedImage);
                   return imageData ? (

@@ -252,14 +252,14 @@ const TournamentRegistrationForm = ({
 
   return (
     <div className="bg-gray-900 rounded-lg border border-gray-800 shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
-      <div className="p-4 border-b border-gray-800 flex justify-between items-center">
-        <h2 className="text-xl font-bold">Register for {tournament.title}</h2>
-        <button onClick={onCancel} className="rounded-full p-1 hover:bg-gray-800">
+      <div className="p-4 border-b border-gray-800 flex justify-between items-center gap-2 sticky top-0 bg-gray-900 z-10">
+        <h2 className="text-lg sm:text-xl font-bold break-words">Register for {tournament.title}</h2>
+        <button onClick={onCancel} className="rounded-full p-2 hover:bg-gray-800 flex-shrink-0 min-w-[40px] min-h-[40px] flex items-center justify-center" aria-label="Close">
           <X size={20} />
         </button>
       </div>
       
-      <form onSubmit={handleSubmit} className="p-6 space-y-6">
+      <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-5 sm:space-y-6">
         {/* Team Information Section */}
         <div className="space-y-4">
           <h3 className="text-lg font-semibold text-baseline-yellow border-b border-gray-700 pb-2">Team Information</h3>
@@ -312,11 +312,11 @@ const TournamentRegistrationForm = ({
           {renderFormField('Any Questions?')}
         </div>
         
-        <div className="pt-4 flex space-x-4">
+        <div className="pt-4 flex flex-col-reverse sm:flex-row gap-3 sm:gap-4">
           <Button
             type="button"
             variant="outline"
-            className="w-1/2 bg-gray-800/50 border-gray-700 text-gray-300 hover:bg-gray-700"
+            className="w-full sm:w-1/2 bg-gray-800/50 border-gray-700 text-gray-300 hover:bg-gray-700 min-h-[44px]"
             onClick={onCancel}
             disabled={isSubmitting}
           >
@@ -325,7 +325,7 @@ const TournamentRegistrationForm = ({
           
           <Button
             type="submit"
-            className="w-1/2 button-primary"
+            className="w-full sm:w-1/2 button-primary min-h-[44px]"
             disabled={isSubmitting}
           >
             {isSubmitting ? 'Submitting...' : 'Register'}

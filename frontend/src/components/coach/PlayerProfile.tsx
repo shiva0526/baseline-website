@@ -566,9 +566,9 @@ const PlayerProfile = ({ player, onBack, onPlayerUpdated }: PlayerProfileProps) 
           <TabsContent value="performance" className="space-y-4 sm:space-y-6">
             <Card className="bg-white/10 border-white/20">
               <CardContent className="p-3 sm:p-6">
-                <div className="flex justify-between items-center mb-4 sm:mb-6">
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-4 sm:mb-6">
                   <h3 className="text-lg sm:text-xl font-semibold text-white">Skill Assessment</h3>
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2">
                     <Button
                       onClick={async () => {
                         setRatings({});
@@ -581,7 +581,7 @@ const PlayerProfile = ({ player, onBack, onPlayerUpdated }: PlayerProfileProps) 
                         }
                       }}
                       size="sm"
-                      className="bg-gray-700 text-white hover:bg-gray-600 font-semibold text-xs sm:text-sm px-2 sm:px-4"
+                      className="bg-gray-700 text-white hover:bg-gray-600 font-semibold text-xs sm:text-sm px-2.5 sm:px-4 flex-1 sm:flex-none"
                     >
                       <RefreshCw size={14} className="mr-1 sm:mr-2" /> Reset
                     </Button>
@@ -589,7 +589,7 @@ const PlayerProfile = ({ player, onBack, onPlayerUpdated }: PlayerProfileProps) 
                       onClick={handleSaveRatings}
                       disabled={isSaving}
                       size="sm"
-                      className="bg-baseline-yellow text-black hover:bg-yellow-400 font-semibold text-xs sm:text-sm px-2 sm:px-4"
+                      className="bg-baseline-yellow text-black hover:bg-yellow-400 font-semibold text-xs sm:text-sm px-2.5 sm:px-4 flex-1 sm:flex-none"
                     >
                       <Save size={14} className="mr-1 sm:mr-2" /> {isSaving ? "Saving..." : "Save Ratings"}
                     </Button>
@@ -598,7 +598,7 @@ const PlayerProfile = ({ player, onBack, onPlayerUpdated }: PlayerProfileProps) 
 
                 <div className="space-y-2 sm:space-y-4">
                   {METRICS.map((metric) => (
-                    <div key={metric} className="flex items-center justify-between p-2 sm:p-3 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                    <div key={metric} className="flex flex-wrap items-center justify-between gap-2 p-2.5 sm:p-3 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
                       <span className="text-gray-200 font-medium text-sm sm:text-base">{metric}</span>
                       <div className="flex gap-1 sm:gap-2">
                         {[1, 2, 3, 4, 5].map((star) => (

@@ -51,12 +51,12 @@ const WhyUsSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-12 md:mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white mb-4 sm:mb-6">
             Why Choose <span className="gradient-text">Baseline Elite</span>
           </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+          <p className="text-base sm:text-xl text-gray-300 max-w-3xl mx-auto">
             We provide world-class basketball training with cutting-edge facilities and expert coaching.
           </p>
         </motion.div>
@@ -66,14 +66,14 @@ const WhyUsSection = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-8"
+          className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8"
         >
           {features.map((feature, index) => (
             <motion.div
               key={index}
               variants={itemVariants}
               whileHover={{ scale: 1.05, y: -10 }}
-              className="bg-black/50 backdrop-blur-lg border border-gray-800 rounded-xl p-8 text-center hover:border-baseline-yellow/50 transition-all duration-300"
+              className="bg-black/50 backdrop-blur-lg border border-gray-800 rounded-xl p-6 sm:p-8 text-center hover:border-baseline-yellow/50 transition-all duration-300"
             >
               <motion.div
                 initial={{ scale: 0 }}

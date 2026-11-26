@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Calendar, Users, Award, FileSpreadsheet, Bell, LogOut, CheckCircle, Clock, Check } from 'lucide-react';
+import { Calendar, Users, Award, FileSpreadsheet, Bell, LogOut, CheckCircle, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { useToast } from '@/components/ui/use-toast';
@@ -21,11 +21,11 @@ import PlayersTab from '@/features/coach/tabs/PlayersTab';
 import TournamentsTab from '@/features/coach/tabs/TournamentsTab';
 import RegistrationsTab from '@/features/coach/tabs/RegistrationsTab';
 import AnnouncementsTab from '@/features/coach/tabs/AnnouncementsTab';
+import ReportsTab, { ReportsSection } from '@/features/coach/tabs/ReportsTab';
 
 // Dialogs
 import RemovePlayerDialog from '@/features/coach/dialogs/RemovePlayerDialog';
 import CancelTournamentDialog from '@/features/coach/dialogs/CancelTournamentDialog';
-import WhatsAppDialog from '@/features/coach/dialogs/WhatsAppDialog';
 
 const CoachDashboard = () => {
   const navigate = useNavigate();
@@ -59,12 +59,12 @@ const CoachDashboard = () => {
     <div className="min-h-screen bg-gradient-to-br from-gray-950 via-black to-gray-900 text-white">
       {/* Header */}
       <motion.header initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="bg-gray-900/80 backdrop-blur-lg border-b border-gray-800/50 sticky top-0 z-30">
-        <div className="container mx-auto px-4 py-3 lg:py-4 flex justify-between items-center">
-          <div className="flex items-center">
-            <Link to="/"><img src="/images/Logo.png" alt="BaseLine" className="h-10 sm:h-12 mr-3" /></Link>
-            <h1 className="text-lg sm:text-xl font-bold">Coach Dashboard</h1>
+        <div className="container mx-auto px-3 sm:px-4 py-3 lg:py-4 flex justify-between items-center gap-2">
+          <div className="flex items-center min-w-0">
+            <Link to="/" className="flex-shrink-0"><img src="/images/Logo.png" alt="BaseLine" className="h-9 sm:h-12 mr-2 sm:mr-3" /></Link>
+            <h1 className="text-base sm:text-xl font-bold truncate">Coach Dashboard</h1>
           </div>
-          <Button variant="ghost" size="sm" onClick={handleLogout} className="text-gray-300 hover:text-white"><LogOut size={18} className="sm:mr-2" /> <span className="hidden sm:inline">Logout</span></Button>
+          <Button variant="ghost" size="sm" onClick={handleLogout} className="text-gray-300 hover:text-white flex-shrink-0 min-h-[40px]"><LogOut size={18} className="sm:mr-2" /> <span className="hidden sm:inline">Logout</span></Button>
         </div>
       </motion.header>
 
@@ -115,53 +115,17 @@ const CoachDashboard = () => {
             handleExportRegistrations={registrationHook.handleExportRegistrations}
           />
           <AnnouncementsTab {...announcementHook} />
-          <TabsContent value="reports" className="space-y-8">
-            <div className="bg-gray-900/40 p-6 rounded-xl border border-gray-800 shadow-2xl">
-              <h2 className="text-xl font-bold mb-6 text-primary">Send Player Reports</h2>
-              <div className="flex gap-3 mb-4">
-                <Button variant="outline" size="sm" onClick={() => { if (playerHook.selectedPlayerIds.size === playerHook.filteredPlayers.length && playerHook.filteredPlayers.length > 0) playerHook.setSelectedPlayerIds(new Set()); else playerHook.setSelectedPlayerIds(new Set(playerHook.filteredPlayers.map(p => p.id))); }} className="bg-gray-800/50 border-gray-700 text-white hover:bg-gray-700">
-                  {playerHook.selectedPlayerIds.size === playerHook.filteredPlayers.length && playerHook.filteredPlayers.length > 0 ? 'Deselect All' : 'Select All'}
-                </Button>
-                <Button size="sm" disabled={playerHook.selectedPlayerIds.size === 0} onClick={() => playerHook.setShowWhatsAppDialog(true)} className="bg-[#25D366] hover:bg-[#128C7E] text-white ml-auto">
-                  Send WhatsApp ({playerHook.selectedPlayerIds.size})
-                </Button>
-              </div>
-              <input type="text" placeholder="Search players..." value={playerHook.searchQuery} onChange={e => playerHook.setSearchQuery(e.target.value)} className="w-full bg-gray-800 border-gray-700 rounded-lg px-4 py-2 mt-2 mb-4 text-white text-sm" />
-              <p className="text-sm text-gray-500 mb-4">{playerHook.selectedPlayerIds.size} of {playerHook.filteredPlayers.length} selected</p>
-              <div className="space-y-3 max-h-[500px] overflow-y-auto pr-2">
-                <AnimatePresence>
-                  {playerHook.filteredPlayers.map(player => (
-                    <motion.div key={player.id} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => { const newSet = new Set(playerHook.selectedPlayerIds); if (newSet.has(player.id)) newSet.delete(player.id); else newSet.add(player.id); playerHook.setSelectedPlayerIds(newSet); }} className={`flex items-center gap-4 p-4 rounded-xl border cursor-pointer transition-all ${playerHook.selectedPlayerIds.has(player.id) ? 'bg-primary/10 border-primary/40' : 'bg-gray-800/30 border-gray-700 hover:border-gray-600'}`}>
-                      <div className={`w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0 transition-all ${playerHook.selectedPlayerIds.has(player.id) ? 'bg-primary border-primary' : 'border-gray-600'}`}>
-                        {playerHook.selectedPlayerIds.has(player.id) && <Check size={12} className="text-black" />}
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="font-semibold flex items-center gap-2">
-                          {player.name}
-                        </h3>
-                        <div className="flex items-center gap-3 text-sm text-gray-400 mt-0.5">
-                          <span className="bg-primary/20 text-primary px-2 rounded-full text-xs">{player.program}</span>
-                          {player.batch && <span className="bg-blue-500/20 text-blue-300 px-2 rounded-full text-xs">{player.batch}</span>}
-                          {player.phone && <span className="text-xs">📞 {player.phone}</span>}
-                          <span className="text-xs">{player.attendedClasses} classes attended</span>
-                        </div>
-                      </div>
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
-              </div>
-            </div>
-          </TabsContent>
+          <ReportsTab
+            players={playerHook.players}
+            searchQuery={playerHook.searchQuery}
+            setSearchQuery={playerHook.setSearchQuery}
+            selectedPlayerIds={playerHook.selectedPlayerIds}
+            setSelectedPlayerIds={playerHook.setSelectedPlayerIds}
+          />
         </Tabs>
       </div>
 
       {/* Dialogs */}
-      <WhatsAppDialog
-        show={playerHook.showWhatsAppDialog}
-        players={playerHook.players}
-        selectedPlayerIds={playerHook.selectedPlayerIds}
-        onClose={() => playerHook.setShowWhatsAppDialog(false)}
-      />
       <RemovePlayerDialog
         show={playerHook.showRemoveConfirm}
         player={playerHook.playerToRemove}
@@ -247,35 +211,14 @@ const CoachDashboard = () => {
                   </div>
                 )}
                 {moreActiveSection === 'reports' && (
-                  <div className="space-y-4 pt-2">
-                    <div className="flex gap-2">
-                      <button onClick={() => { if (playerHook.selectedPlayerIds.size === playerHook.filteredPlayers.length && playerHook.filteredPlayers.length > 0) playerHook.setSelectedPlayerIds(new Set()); else playerHook.setSelectedPlayerIds(new Set(playerHook.filteredPlayers.map(p => p.id))); }} className="w-full py-2 text-sm bg-gray-800 text-gray-300 rounded-lg hover:bg-gray-700 transition-all touch-manipulation">
-                        {playerHook.selectedPlayerIds.size === playerHook.filteredPlayers.length && playerHook.filteredPlayers.length > 0 ? 'Deselect All' : 'Select All'}
-                      </button>
-                    </div>
-                    
-                    <input type="text" placeholder="Search players..." value={playerHook.searchQuery} onChange={e => playerHook.setSearchQuery(e.target.value)} className="w-full bg-gray-800 border-gray-700 rounded-lg px-4 py-2.5 text-white text-sm" />
-                    
-                    <p className="text-xs text-gray-500">{playerHook.selectedPlayerIds.size} of {playerHook.filteredPlayers.length} selected</p>
-                    <div className="space-y-2">
-                      {playerHook.filteredPlayers.map(p => (
-                        <div key={p.id} onClick={() => { const newSet = new Set(playerHook.selectedPlayerIds); if (newSet.has(p.id)) newSet.delete(p.id); else newSet.add(p.id); playerHook.setSelectedPlayerIds(newSet); }} className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all touch-manipulation active:scale-[0.98] ${playerHook.selectedPlayerIds.has(p.id) ? 'bg-primary/10 border-primary/40' : 'bg-gray-800/40 border-gray-700/40'}`}>
-                          <div className={`w-5 h-5 rounded-md border-2 flex items-center justify-center flex-shrink-0 transition-all ${playerHook.selectedPlayerIds.has(p.id) ? 'bg-primary border-primary' : 'border-gray-600'}`}>
-                            {playerHook.selectedPlayerIds.has(p.id) && <Check size={12} className="text-black" />}
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <p className="text-sm font-medium text-white flex items-center gap-1.5">{p.name}</p>
-                            <p className="text-xs text-gray-500">{p.phone || 'No phone'} · {p.attendedClasses} classes</p>
-                          </div>
-                          <span className="text-xs text-primary bg-primary/10 px-2 py-0.5 rounded-full flex-shrink-0">{p.program}</span>
-                        </div>
-                      ))}
-                    </div>
-                    <Button disabled={playerHook.selectedPlayerIds.size === 0} onClick={() => { setShowMoreSheet(false); playerHook.setShowWhatsAppDialog(true); }} className="w-full h-12 bg-[#25D366] hover:bg-[#128C7E] text-white font-semibold sticky bottom-0">
-                      <svg viewBox="0 0 24 24" className="w-4 h-4 mr-2" fill="currentColor"><path d="M12.01 2.01c-5.52 0-10 4.48-10 10 0 1.77.46 3.43 1.26 4.88L2 22l5.24-1.37c1.4.76 3 1.18 4.77 1.18 5.52 0 10-4.48 10-10a10 10 0 00-10-9.99z"/></svg>
-                      Send WhatsApp to {playerHook.selectedPlayerIds.size} Player{playerHook.selectedPlayerIds.size !== 1 ? 's' : ''}
-                    </Button>
-                  </div>
+                  <ReportsSection
+                    compact
+                    players={playerHook.players}
+                    searchQuery={playerHook.searchQuery}
+                    setSearchQuery={playerHook.setSearchQuery}
+                    selectedPlayerIds={playerHook.selectedPlayerIds}
+                    setSelectedPlayerIds={playerHook.setSelectedPlayerIds}
+                  />
                 )}
               </div>
             </motion.div>

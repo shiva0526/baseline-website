@@ -251,16 +251,16 @@ const ParentDashboard = () => {
     <div className="min-h-screen bg-black text-white">
       {/* Dashboard Header */}
       <header className="bg-gray-900 border-b border-gray-800">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <div className="flex items-center mb-4 md:mb-0">
-              <img src="/images/Logo-Baseline-copy.png" alt="BaseLine Academy" className="h-12 mr-4" />
-              <h1 className="text-xl font-bold">Parent Dashboard</h1>
+        <div className="container mx-auto px-4 py-3 sm:py-4">
+          <div className="flex justify-between items-center gap-2">
+            <div className="flex items-center min-w-0">
+              <img src="/images/Logo-Baseline-copy.png" alt="BaseLine Academy" className="h-9 sm:h-12 mr-2 sm:mr-4 flex-shrink-0" />
+              <h1 className="text-lg sm:text-xl font-bold truncate">Parent Dashboard</h1>
             </div>
 
-            <div className="flex space-x-4">
+            <div className="flex flex-shrink-0">
               <Button variant="ghost" onClick={handleLogout} className="text-gray-300">
-                <LogOut size={18} className="mr-2" /> Logout
+                <LogOut size={18} className="sm:mr-2" /> <span className="hidden sm:inline">Logout</span>
               </Button>
             </div>
           </div>
@@ -268,25 +268,25 @@ const ParentDashboard = () => {
       </header>
 
       {/* Dashboard Content */}
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-6 sm:py-8">
         <Tabs defaultValue="overview" className="w-full" onValueChange={setActiveTab}>
-          <TabsList className="grid grid-cols-1 md:grid-cols-3 w-full mb-8">
-            <TabsTrigger value="overview">
-              <UserCircle className="mr-2 h-4 w-4" /> Overview
+          <TabsList className="grid grid-cols-3 w-full mb-6 sm:mb-8">
+            <TabsTrigger value="overview" className="text-xs sm:text-sm">
+              <UserCircle className="mr-1 sm:mr-2 h-4 w-4" /> Overview
             </TabsTrigger>
-            <TabsTrigger value="attendance">
-              <Calendar className="mr-2 h-4 w-4" /> Attendance
+            <TabsTrigger value="attendance" className="text-xs sm:text-sm">
+              <Calendar className="mr-1 sm:mr-2 h-4 w-4" /> Attendance
             </TabsTrigger>
-            <TabsTrigger value="tournaments">
-              <Award className="mr-2 h-4 w-4" /> Tournaments
+            <TabsTrigger value="tournaments" className="text-xs sm:text-sm">
+              <Award className="mr-1 sm:mr-2 h-4 w-4" /> Tournaments
             </TabsTrigger>
           </TabsList>
 
           {/* Overview Tab */}
-          <TabsContent value="overview" className="space-y-8">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <TabsContent value="overview" className="space-y-6 sm:space-y-8">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Player Profile */}
-              <div className="bg-gray-900 rounded-lg border border-gray-800 p-6 col-span-2">
+              <div className="bg-gray-900 rounded-lg border border-gray-800 p-4 sm:p-6 lg:col-span-2">
                 <div className="flex justify-between items-start mb-6">
                   <h2 className="text-xl font-bold">Player Profile</h2>
                 </div>
@@ -345,7 +345,7 @@ const ParentDashboard = () => {
               </div>
 
               <div className="overflow-x-auto">
-                <table className="w-full">
+                <table className="w-full min-w-[520px]">
                   <thead>
                     <tr>
                       <th className="text-left py-2 px-4 bg-gray-800 rounded-tl-lg">Date</th>
@@ -383,7 +383,7 @@ const ParentDashboard = () => {
             <div className="bg-gray-900 rounded-lg border border-gray-800 p-6">
               <h2 className="text-xl font-bold mb-6">Attendance History</h2>
 
-              <div className="flex items-center justify-between mb-6">
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
                 <div>
                   <p className="text-sm text-gray-400">Total Classes Attended</p>
                   <p className="text-3xl font-bold">{attendanceData.filter(r => r.is_present).length}</p>

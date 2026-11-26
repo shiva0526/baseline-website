@@ -46,7 +46,7 @@ const Footer = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 py-16 px-4"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12 py-12 sm:py-16 px-4"
         >
           {/* Logo & About */}
           <motion.div variants={itemVariants} className="space-y-6">
@@ -143,32 +143,32 @@ const Footer = () => {
               <motion.button
                 whileHover={{ x: 5 }}
                 onClick={() => copyToClipboard('+91 90000 00000', 'Phone number')}
-                className="flex items-center gap-4 text-gray-300 hover:text-baseline-yellow transition-colors cursor-pointer"
+                className="flex items-center gap-3 sm:gap-4 text-gray-300 hover:text-baseline-yellow transition-colors cursor-pointer text-left min-h-[36px]"
               >
-                <Phone className="text-baseline-yellow" size={20} />
+                <Phone className="text-baseline-yellow flex-shrink-0" size={20} />
                 <span>+91 90000 00000</span>
               </motion.button>
               <motion.button
                 whileHover={{ x: 5 }}
                 onClick={() => copyToClipboard('info@baselineelite.com', 'Email')}
-                className="flex items-center gap-4 text-gray-300 hover:text-baseline-yellow transition-colors cursor-pointer"
+                className="flex items-center gap-3 sm:gap-4 text-gray-300 hover:text-baseline-yellow transition-colors cursor-pointer text-left break-all min-h-[36px]"
               >
-                <Mail className="text-baseline-yellow" size={20} />
+                <Mail className="text-baseline-yellow flex-shrink-0" size={20} />
                 <span>info@baselineelite.com</span>
               </motion.button>
               <motion.div
                 whileHover={{ x: 5 }}
-                className="flex items-center gap-4 text-gray-300"
+                className="flex items-center gap-3 sm:gap-4 text-gray-300"
               >
-                <MapPin className="text-baseline-yellow" size={20} />
+                <MapPin className="text-baseline-yellow flex-shrink-0" size={20} />
                 <span>Basketball Courts, City Center</span>
               </motion.div>
               <div className="mt-6">
-                <Link to="/contact">
+                <Link to="/contact" className="inline-block w-full sm:w-auto">
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className="border-2 border-baseline-yellow text-baseline-yellow font-semibold px-6 py-3 rounded-lg hover:bg-baseline-yellow hover:text-black transition-all duration-300"
+                    className="w-full sm:w-auto border-2 border-baseline-yellow text-baseline-yellow font-semibold px-6 py-3 rounded-lg hover:bg-baseline-yellow hover:text-black transition-all duration-300"
                   >
                     Get in Touch
                   </motion.button>

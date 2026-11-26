@@ -53,12 +53,12 @@ const PlayersTab = ({
 
   return (
     <TabsContent value="players" className="space-y-8">
-      <div className="grid lg:grid-cols-2 gap-8">
+      <div className="grid lg:grid-cols-2 gap-6 lg:gap-8">
         {/* Add Player */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
-          className="bg-gray-900/40 p-6 rounded-xl border border-gray-800"
+          className="bg-gray-900/40 p-4 sm:p-6 rounded-xl border border-gray-800"
         >
           <h2 className="text-xl font-bold mb-6 text-primary">Add New Player</h2>
           <div className="space-y-4">
@@ -103,11 +103,11 @@ const PlayersTab = ({
         <motion.div
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
-          className="bg-gray-900/40 p-6 rounded-xl border border-gray-800 flex flex-col"
+          className="bg-gray-900/40 p-4 sm:p-6 rounded-xl border border-gray-800 flex flex-col"
         >
           {/* Header */}
-          <div className="flex items-center justify-between gap-4 mb-4">
-            <h2 className="text-xl font-bold text-primary">Player Management</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4 mb-4">
+            <h2 className="text-lg sm:text-xl font-bold text-primary">Player Management</h2>
             <div className="flex items-center gap-1.5 text-xs text-gray-400 bg-gray-800/80 px-2.5 py-1 rounded-full border border-gray-700">
               <Users size={13} className="text-primary" />
               <span>
@@ -143,7 +143,7 @@ const PlayersTab = ({
           </div>
 
           {/* Batch Filter Bar */}
-          <div className="flex items-center gap-2 mb-4">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-4">
             {(['All', 'Batch 1', 'Batch 2'] as const).map((batch) => {
               const isSelected = selectedBatch === batch;
               const count =
@@ -153,7 +153,7 @@ const PlayersTab = ({
                   key={batch}
                   type="button"
                   onClick={() => setSelectedBatch(batch)}
-                  className={`flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation ${isSelected
+                  className={`flex-1 sm:flex-none px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-medium transition-all flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation min-h-[38px] ${isSelected
                     ? 'bg-primary text-black font-semibold shadow-sm'
                     : 'bg-gray-800 text-gray-400 hover:text-white hover:bg-gray-700 border border-gray-700/60'
                     }`}
@@ -206,15 +206,15 @@ const PlayersTab = ({
                     exit={{ opacity: 0 }}
                     className="bg-gray-800/30 border border-gray-700 hover:border-gray-600 rounded-lg p-4 flex flex-col sm:flex-row justify-between sm:items-center gap-2 relative group transition-colors"
                   >
-                    <div className="flex items-center gap-3">
-                      <div>
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="min-w-0">
                         <h3
-                          className="font-semibold cursor-pointer hover:text-primary flex items-center gap-2"
+                          className="font-semibold cursor-pointer hover:text-primary flex items-center gap-2 break-words"
                           onClick={() => setSelectedPlayer(player)}
                         >
                           {player.name}
                         </h3>
-                        <div className="flex items-center gap-3 text-sm text-gray-400 mt-1">
+                        <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-sm text-gray-400 mt-1">
                           <span className="bg-primary/20 text-primary px-2 rounded-full text-xs font-medium">
                             {player.program}
                           </span>

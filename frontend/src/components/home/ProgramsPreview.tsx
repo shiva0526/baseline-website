@@ -63,7 +63,7 @@ const ProgramsPreview = () => {
             <div
               key={index}
               className={`rounded-lg overflow-hidden ${program.featured
-                  ? 'border-2 border-baseline-yellow animate-glow relative -mt-4'
+                  ? 'border-2 border-baseline-yellow animate-glow relative md:-mt-4'
                   : 'border border-gray-800'
                 }`}
             >
@@ -73,10 +73,10 @@ const ProgramsPreview = () => {
                 </div>
               )}
 
-              <div className="p-8 bg-gray-900">
-                <h3 className="text-2xl font-bold text-white mb-4">{program.title}</h3>
+              <div className="p-6 sm:p-8 bg-gray-900">
+                <h3 className={`text-2xl font-bold text-white mb-4 ${program.featured ? 'pr-20' : ''}`}>{program.title}</h3>
                 <div className="flex items-end mb-6">
-                  <span className="text-4xl font-display font-bold text-baseline-yellow">{program.price}</span>
+                  <span className="text-3xl sm:text-4xl font-display font-bold text-baseline-yellow">{program.price}</span>
                   <span className="text-gray-400 ml-1">{program.period}</span>
                 </div>
 
@@ -91,7 +91,7 @@ const ProgramsPreview = () => {
 
                 <Link
                   to={program.link}
-                  className={`w-full text-center py-3 px-6 rounded-md font-semibold transition-all duration-300 ${program.featured
+                  className={`block w-full text-center py-3 px-6 rounded-md font-semibold transition-all duration-300 ${program.featured
                       ? 'bg-baseline-yellow text-black hover:bg-opacity-90'
                       : 'bg-transparent border-2 border-baseline-yellow text-baseline-yellow hover:bg-baseline-yellow hover:text-black'
                     }`}

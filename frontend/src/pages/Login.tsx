@@ -93,7 +93,7 @@ const Login = () => {
 
       <Navbar />
 
-      <div className="flex-1 flex items-center justify-center py-16 px-4 relative z-10">
+      <div className="flex-1 flex items-center justify-center pt-24 pb-12 sm:py-24 px-4 relative z-10">
         <div className="w-full max-w-md animate-fade-in">
           {/* Main Card with Glassmorphism */}
           <div className="relative backdrop-blur-xl bg-white/10 rounded-2xl shadow-2xl border border-white/20 overflow-hidden hover:bg-white/15 transition-all duration-500">
@@ -101,19 +101,19 @@ const Login = () => {
             <div className="absolute inset-0 bg-gradient-to-br from-baseline-yellow/20 via-transparent to-gray-900/30 pointer-events-none" />
 
             {/* Header */}
-            <div className="relative bg-gradient-to-r from-baseline-yellow/20 to-orange-500/20 p-8 border-b border-white/10">
+            <div className="relative bg-gradient-to-r from-baseline-yellow/20 to-orange-500/20 p-5 sm:p-8 border-b border-white/10">
               <div className="text-center">
-                <h2 className="text-3xl font-bold mb-2 bg-gradient-to-r from-baseline-yellow to-yellow-300 bg-clip-text text-transparent">
+                <h2 className="text-2xl sm:text-3xl font-bold mb-2 bg-gradient-to-r from-baseline-yellow to-yellow-300 bg-clip-text text-transparent">
                   Welcome to BaseLine Academy
                 </h2>
-                <p className="text-gray-300 text-sm">Elite Basketball Training Platform</p>
+                <p className="text-gray-300 text-xs sm:text-sm">Elite Basketball Training Platform</p>
               </div>
             </div>
 
             {/* Content */}
-            <div className="relative p-8">
+            <div className="relative p-5 sm:p-8">
               {stage === 'select-role' ? (
-                <div className="space-y-8">
+                <div className="space-y-6 sm:space-y-8">
                   <div className="text-center">
                     <h3 className="text-xl font-semibold text-white mb-2">Choose Your Role</h3>
                     <p className="text-gray-400 text-sm">Select how you'd like to access the platform</p>
@@ -122,7 +122,7 @@ const Login = () => {
                   <div className="flex justify-center">
                     <button
                       onClick={() => handleRoleSelect('coach')}
-                      className="group relative bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm border border-white/10 rounded-xl p-8 flex flex-col items-center justify-center transition-all duration-300 hover:border-baseline-yellow/50 hover:bg-gradient-to-br hover:from-baseline-yellow/10 hover:to-orange-500/10 hover:scale-105 hover:shadow-lg hover:shadow-baseline-yellow/20 max-w-xs"
+                      className="group relative bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm border border-white/10 rounded-xl p-6 sm:p-8 flex flex-col items-center justify-center transition-all duration-300 hover:border-baseline-yellow/50 hover:bg-gradient-to-br hover:from-baseline-yellow/10 hover:to-orange-500/10 hover:scale-105 hover:shadow-lg hover:shadow-baseline-yellow/20 w-full max-w-xs"
                     >
                       <div className="absolute inset-0 bg-gradient-to-br from-baseline-yellow/0 to-baseline-yellow/0 group-hover:from-baseline-yellow/5 group-hover:to-orange-500/5 rounded-xl transition-all duration-300" />
                       <UserCog size={48} className="text-baseline-yellow mb-4 group-hover:scale-110 transition-transform duration-300" />
