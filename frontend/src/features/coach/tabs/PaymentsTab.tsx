@@ -268,7 +268,7 @@ export const PaymentsSection = ({
       )}
 
       {compact && (
-        <div className="sticky bottom-0 z-20 -mx-4 px-4 pt-3 pb-2 bg-gradient-to-t from-gray-900 via-gray-900/95 to-transparent">
+        <div className="sticky bottom-0 z-20 -mx-4 px-4 pt-2 pb-2 bg-gray-900 border-t border-gray-800/80">
           <Button
             type="button"
             onClick={handleSavePayments}

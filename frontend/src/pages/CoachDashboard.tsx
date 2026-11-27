@@ -177,7 +177,7 @@ const CoachDashboard = () => {
                   <FileSpreadsheet size={15} /> Reports
                 </button>
               </div>
-              <div className="overflow-y-auto flex-1 px-4 pb-6">
+              <div className={`overflow-y-auto flex-1 px-4 ${moreActiveSection === 'payments' ? 'pb-0' : 'pb-6'}`}>
                 {moreActiveSection === 'payments' && (
                   <PaymentsSection compact players={playerHook.players} {...paymentHook} />
                 )}
