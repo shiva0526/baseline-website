@@ -5,7 +5,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 from .config import settings
 from .database import Base, engine
-from .routers import auth, players, attendance, tournaments, registrations, announcements
+from .routers import auth, players, attendance, tournaments, registrations, announcements, payments
 
 from .auth_utils import hash_password
 import os
@@ -75,6 +75,7 @@ app.include_router(attendance.router)
 app.include_router(tournaments.router)
 app.include_router(registrations.router)
 app.include_router(announcements.router)
+app.include_router(payments.router)
 
 @app.get("/")
 def root():

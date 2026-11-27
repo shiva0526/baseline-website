@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Calendar, Users, Award, FileSpreadsheet, Bell, LogOut, CheckCircle, Clock } from 'lucide-react';
+import { Calendar, Users, Award, FileSpreadsheet, CreditCard, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/components/ui/use-toast';
 import { useAuth } from '@/context/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -13,14 +13,14 @@ import { usePlayers } from '@/features/coach/hooks/usePlayers';
 import { useAttendance } from '@/features/coach/hooks/useAttendance';
 import { useTournaments } from '@/features/coach/hooks/useTournaments';
 import { useRegistrations } from '@/features/coach/hooks/useRegistrations';
-import { useAnnouncements } from '@/features/coach/hooks/useAnnouncements';
+import { usePayments } from '@/features/coach/hooks/usePayments';
 
 // Tabs
 import AttendanceTab from '@/features/coach/tabs/AttendanceTab';
 import PlayersTab from '@/features/coach/tabs/PlayersTab';
 import TournamentsTab from '@/features/coach/tabs/TournamentsTab';
 import RegistrationsTab from '@/features/coach/tabs/RegistrationsTab';
-import AnnouncementsTab from '@/features/coach/tabs/AnnouncementsTab';
+import PaymentsTab, { PaymentsSection } from '@/features/coach/tabs/PaymentsTab';
 import ReportsTab, { ReportsSection } from '@/features/coach/tabs/ReportsTab';
 
 // Dialogs
@@ -34,14 +34,14 @@ const CoachDashboard = () => {
 
   const [activeTab, setActiveTab] = useState("attendance");
   const [showMoreSheet, setShowMoreSheet] = useState(false);
-  const [moreActiveSection, setMoreActiveSection] = useState<'announcements' | 'reports'>('announcements');
+  const [moreActiveSection, setMoreActiveSection] = useState<'payments' | 'reports'>('payments');
 
   // --- Hooks ---
   const playerHook = usePlayers();
   const attendanceHook = useAttendance(playerHook.players, playerHook.setPlayers);
   const tournamentHook = useTournaments();
   const registrationHook = useRegistrations();
-  const announcementHook = useAnnouncements();
+  const paymentHook = usePayments(playerHook.players);
 
   const handleLogout = async () => {
     await logoutUser();
@@ -77,7 +77,7 @@ const CoachDashboard = () => {
             <TabsTrigger value="players" className="flex items-center gap-2"><Users className="h-4 w-4" /> Players</TabsTrigger>
             <TabsTrigger value="tournaments" className="flex items-center gap-2"><Award className="h-4 w-4" /> Tournaments</TabsTrigger>
             <TabsTrigger value="registrations" className="flex items-center gap-2"><FileSpreadsheet className="h-4 w-4" /> Registrations</TabsTrigger>
-            <TabsTrigger value="announcements" className="flex items-center gap-2"><Bell className="h-4 w-4" /> Announcements</TabsTrigger>
+            <TabsTrigger value="payments" className="flex items-center gap-2"><CreditCard className="h-4 w-4" /> Payments</TabsTrigger>
             <TabsTrigger value="reports" className="flex items-center gap-2"><FileSpreadsheet className="h-4 w-4" /> Reports</TabsTrigger>
           </TabsList>
 
@@ -114,7 +114,7 @@ const CoachDashboard = () => {
             fetchRegistrationsForTournament={registrationHook.fetchRegistrationsForTournament}
             handleExportRegistrations={registrationHook.handleExportRegistrations}
           />
-          <AnnouncementsTab {...announcementHook} />
+          <PaymentsTab players={playerHook.players} {...paymentHook} />
           <ReportsTab
             players={playerHook.players}
             searchQuery={playerHook.searchQuery}
@@ -161,12 +161,12 @@ const CoachDashboard = () => {
               </div>
               <div className="flex gap-2 px-4 py-3 flex-shrink-0">
                 <button
-                  onClick={() => setMoreActiveSection('announcements')}
+                  onClick={() => setMoreActiveSection('payments')}
                   className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium transition-all ${
-                    moreActiveSection === 'announcements' ? 'bg-primary text-black' : 'bg-gray-800 text-gray-400'
+                    moreActiveSection === 'payments' ? 'bg-primary text-black' : 'bg-gray-800 text-gray-400'
                   }`}
                 >
-                  <Bell size={15} /> Announcements
+                  <CreditCard size={15} /> Payments
                 </button>
                 <button
                   onClick={() => setMoreActiveSection('reports')}
@@ -178,37 +178,8 @@ const CoachDashboard = () => {
                 </button>
               </div>
               <div className="overflow-y-auto flex-1 px-4 pb-6">
-                {moreActiveSection === 'announcements' && (
-                  <div className="space-y-4 pt-2">
-                    {announcementHook.currentAnnouncement && (
-                      <div className="p-4 border border-green-800 bg-green-900/20 rounded-xl flex justify-between items-start gap-3">
-                        <div className="flex-1">
-                          <div className="text-green-400 flex items-center gap-2 mb-1 text-sm font-medium"><CheckCircle size={14} /> Active Announcement</div>
-                          <p className="text-gray-300 text-sm">{announcementHook.currentAnnouncement.text}</p>
-                          <p className="text-xs text-gray-500 mt-1 flex items-center gap-1"><Clock size={11} />
-                            {announcementHook.currentAnnouncement.expiresAt ? announcementHook.formatTimeRemaining(announcementHook.currentAnnouncement.expiresAt) : 'Manual'}
-                          </p>
-                        </div>
-                        <Button variant="outline" size="sm" onClick={announcementHook.handleCancelAnnouncement} className="bg-red-900/20 text-red-400 border-red-900 hover:bg-red-900/30 flex-shrink-0">Cancel</Button>
-                      </div>
-                    )}
-                    <div>
-                      <label className="block text-xs text-gray-400 mb-2">Message</label>
-                      <textarea className="w-full bg-gray-800 border border-gray-700 rounded-xl p-3 h-28 text-white text-sm resize-none focus:outline-none focus:border-primary transition-colors" placeholder="Type your announcement..." value={announcementHook.announcementText} onChange={e => announcementHook.setAnnouncementText(e.target.value)} />
-                    </div>
-                    <div>
-                      <label className="block text-xs text-gray-400 mb-2">Duration</label>
-                      <div className="flex flex-col gap-2">
-                        {[{ value: '24hours', label: '24 Hours' }, { value: '48hours', label: '48 Hours' }, { value: 'manual', label: 'Until Canceled' }].map(opt => (
-                          <label key={opt.value} className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${announcementHook.announcementDuration === opt.value ? 'border-primary bg-primary/10' : 'border-gray-700 bg-gray-800/50'}`}>
-                            <input type="radio" name="duration" checked={announcementHook.announcementDuration === opt.value} onChange={() => announcementHook.setAnnouncementDuration(opt.value as any)} className="text-primary focus:ring-primary" />
-                            <span className="text-sm text-white">{opt.label}</span>
-                          </label>
-                        ))}
-                      </div>
-                    </div>
-                    <Button onClick={() => { announcementHook.handlePublishAnnouncement(); setShowMoreSheet(false); }} className="w-full h-12 bg-primary text-black font-semibold hover:bg-primary/90"><Bell size={16} className="mr-2" /> Publish Announcement</Button>
-                  </div>
+                {moreActiveSection === 'payments' && (
+                  <PaymentsSection compact players={playerHook.players} {...paymentHook} />
                 )}
                 {moreActiveSection === 'reports' && (
                   <ReportsSection

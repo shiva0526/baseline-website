@@ -1,6 +1,6 @@
 from datetime import date as dated, datetime
 from typing import List, Optional
-from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, String, Text, JSON
+from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, String, Text, JSON, UniqueConstraint
 from sqlalchemy.orm import relationship, Mapped, mapped_column
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.sql import func
@@ -35,6 +35,7 @@ class Player(Base):
 
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
     attendance: Mapped[List["Attendance"]] = relationship(back_populates="player", cascade="all, delete-orphan")
+    payments: Mapped[List["Payment"]] = relationship(back_populates="player", cascade="all, delete-orphan")
 
 
 class Attendance(Base):
@@ -121,3 +122,19 @@ class Report(Base):
 
     student: Mapped["Player"] = relationship()
     coach: Mapped["User"] = relationship()
+
+
+class Payment(Base):
+    __tablename__ = "payments"
+    __table_args__ = (
+        UniqueConstraint("player_id", "month", "year", name="uq_payment_player_month_year"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    player_id: Mapped[int] = mapped_column(ForeignKey("players.id", ondelete="CASCADE"), index=True, nullable=False)
+    month: Mapped[int] = mapped_column(Integer, index=True, nullable=False)
+    year: Mapped[int] = mapped_column(Integer, index=True, nullable=False)
+    paid: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    player: Mapped["Player"] = relationship(back_populates="payments")
