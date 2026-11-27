@@ -171,11 +171,10 @@ export const PaymentsSection = ({
             key={batch}
             type="button"
             onClick={() => setSelectedBatch(batch)}
-            className={`px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all touch-manipulation min-h-[38px] ${
-              selectedBatch === batch
-                ? 'bg-primary text-black font-semibold'
-                : 'bg-gray-800 text-gray-400 hover:text-white hover:bg-gray-700'
-            }`}
+            className={`px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all touch-manipulation min-h-[38px] ${selectedBatch === batch
+              ? 'bg-primary text-black font-semibold'
+              : 'bg-gray-800 text-gray-400 hover:text-white hover:bg-gray-700'
+              }`}
           >
             {batch}
           </button>
@@ -224,16 +223,14 @@ export const PaymentsSection = ({
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   onClick={() => togglePlayerPayment(player.id)}
-                  className={`flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl border cursor-pointer transition-all touch-manipulation ${
-                    isPaid
-                      ? 'bg-primary/10 border-primary/40'
-                      : 'bg-gray-800/30 border-gray-700 hover:border-gray-600'
-                  }`}
+                  className={`flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl border cursor-pointer transition-all touch-manipulation ${isPaid
+                    ? 'bg-primary/10 border-primary/40'
+                    : 'bg-gray-800/30 border-gray-700 hover:border-gray-600'
+                    }`}
                 >
                   <div
-                    className={`w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0 transition-all ${
-                      isPaid ? 'bg-primary border-primary' : 'border-gray-600'
-                    }`}
+                    className={`w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0 transition-all ${isPaid ? 'bg-primary border-primary' : 'border-gray-600'
+                      }`}
                   >
                     {isPaid && <Check size={12} className="text-black" />}
                   </div>
@@ -252,11 +249,10 @@ export const PaymentsSection = ({
                     </div>
                   </div>
                   <span
-                    className={`text-xs px-2.5 py-1 rounded-full font-medium flex-shrink-0 ${
-                      isPaid
-                        ? 'bg-green-900/40 text-green-300 border border-green-700/60'
-                        : 'bg-gray-800 text-gray-400 border border-gray-700'
-                    }`}
+                    className={`text-xs px-2.5 py-1 rounded-full font-medium flex-shrink-0 ${isPaid
+                      ? 'bg-green-900/40 text-green-300 border border-green-700/60'
+                      : 'bg-gray-800 text-gray-400 border border-gray-700'
+                      }`}
                   >
                     {isPaid ? 'Paid' : 'Unpaid'}
                   </span>

@@ -213,6 +213,17 @@ def generate_attendance_report(
     target_month = month or today.month
     month_name = calendar.month_name[target_month]
 
+    payment_query = db.query(models.Payment).filter(
+        and_(
+            models.Payment.month == target_month,
+            models.Payment.year == target_year,
+            models.Payment.paid == True,
+        )
+    )
+    if selected_ids is not None:
+        payment_query = payment_query.filter(models.Payment.player_id.in_(selected_ids))
+    paid_player_ids = {rec.player_id for rec in payment_query.all()}
+
     for player in players:
         total_classes_expected = 0
         program_name = player.program or ""
@@ -235,7 +246,7 @@ def generate_attendance_report(
                 if rec_date.year == target_year and rec_date.month == target_month:
                     attended_count += 1
 
-        is_active = "Active" if attended_count > 0 else "Inactive"
+        payment_status = "Paid" if player.id in paid_player_ids else "Unpaid"
         
         report_data.append({
             "Player Name": player.name,
@@ -244,7 +255,7 @@ def generate_attendance_report(
             "Program": program_name,
             "Total Expected Classes": total_classes_expected,
             "Attended Classes": attended_count,
-            "Status": is_active
+            "Payment": payment_status
         })
 
     # Create DataFrame
@@ -257,7 +268,7 @@ def generate_attendance_report(
             "Program",
             "Total Expected Classes",
             "Attended Classes",
-            "Status",
+            "Payment",
         ],
     )
     

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useToast } from '@/components/ui/use-toast';
 import { getAttendance, updateAttendance, downloadAttendanceReport } from '@/api/attendance';
+import { getPayments, type PaymentMap } from '@/api/payments';
 import { getPlayers } from '@/api/players';
 import type { Player } from '@/types/coach';
 
@@ -26,7 +27,11 @@ export const isDateDisabled = (dateStr: string): boolean => {
   return targetDate > today && daysDiff > 3;
 };
 
-export function useAttendance(players: Player[], setPlayers: React.Dispatch<React.SetStateAction<Player[]>>) {
+export function useAttendance(
+  players: Player[],
+  setPlayers: React.Dispatch<React.SetStateAction<Player[]>>,
+  paymentRefreshTrigger?: number
+) {
   const { toast } = useToast();
 
   const [selectedDate, setSelectedDate] = useState<string>(() => formatLocalYmd(new Date()));
@@ -34,6 +39,7 @@ export function useAttendance(players: Player[], setPlayers: React.Dispatch<Reac
   const [attendance, setAttendance] = useState<Record<string, Record<number, boolean>>>({});
   const [unsavedDates, setUnsavedDates] = useState<Record<string, boolean>>({});
   const [attendanceLoading, setAttendanceLoading] = useState(false);
+  const [monthlyPayments, setMonthlyPayments] = useState<PaymentMap | null>(null);
 
   // Sync currentMonth whenever selectedDate's month/year changes (e.g. mobile week swipe / date tap)
   useEffect(() => {
@@ -95,6 +101,23 @@ export function useAttendance(players: Player[], setPlayers: React.Dispatch<Reac
       active = false;
     };
   }, [currentMonth, setPlayers]);
+
+  // Re-fetch monthly payment statuses whenever currentMonth or saved payments change
+  useEffect(() => {
+    let active = true;
+    const month = currentMonth.getMonth() + 1;
+    const year = currentMonth.getFullYear();
+    getPayments(month, year)
+      .then((map) => {
+        if (active) setMonthlyPayments(map);
+      })
+      .catch(() => {
+        if (active) setMonthlyPayments(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [currentMonth, paymentRefreshTrigger]);
 
   useEffect(() => {
     let mounted = true;
@@ -177,6 +200,7 @@ export function useAttendance(players: Player[], setPlayers: React.Dispatch<Reac
     attendance,
     unsavedDates,
     attendanceLoading,
+    monthlyPayments,
     calendarDates,
     getWeekDates,
     handleAttendanceToggle,

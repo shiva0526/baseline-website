@@ -114,10 +114,10 @@ export const ReportsSection = ({
         reportMode === 'date'
           ? await downloadAttendanceReport({ date: selectedDate, playerIds })
           : await downloadAttendanceReport({
-              month: selectedMonth,
-              year: selectedYear,
-              playerIds,
-            });
+            month: selectedMonth,
+            year: selectedYear,
+            playerIds,
+          });
 
       const monthName =
         MONTHS.find((m) => m.value === selectedMonth)?.label || String(selectedMonth);
@@ -168,11 +168,10 @@ export const ReportsSection = ({
               <button
                 type="button"
                 onClick={() => setReportMode('month')}
-                className={`flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition-all ${
-                  reportMode === 'month'
-                    ? 'bg-primary text-black border-primary font-semibold'
-                    : 'bg-gray-900/70 text-gray-300 border-gray-700 hover:bg-gray-800'
-                }`}
+                className={`flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition-all ${reportMode === 'month'
+                  ? 'bg-primary text-black border-primary font-semibold'
+                  : 'bg-gray-900/70 text-gray-300 border-gray-700 hover:bg-gray-800'
+                  }`}
               >
                 <CalendarDays size={15} />
                 Month
@@ -180,11 +179,10 @@ export const ReportsSection = ({
               <button
                 type="button"
                 onClick={() => setReportMode('date')}
-                className={`flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition-all ${
-                  reportMode === 'date'
-                    ? 'bg-primary text-black border-primary font-semibold'
-                    : 'bg-gray-900/70 text-gray-300 border-gray-700 hover:bg-gray-800'
-                }`}
+                className={`flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition-all ${reportMode === 'date'
+                  ? 'bg-primary text-black border-primary font-semibold'
+                  : 'bg-gray-900/70 text-gray-300 border-gray-700 hover:bg-gray-800'
+                  }`}
               >
                 <Calendar size={15} />
                 Specific Date
@@ -244,11 +242,10 @@ export const ReportsSection = ({
               <button
                 type="button"
                 onClick={() => setPlayerScope('all')}
-                className={`flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition-all ${
-                  playerScope === 'all'
-                    ? 'bg-primary text-black border-primary font-semibold'
-                    : 'bg-gray-900/70 text-gray-300 border-gray-700 hover:bg-gray-800'
-                }`}
+                className={`flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition-all ${playerScope === 'all'
+                  ? 'bg-primary text-black border-primary font-semibold'
+                  : 'bg-gray-900/70 text-gray-300 border-gray-700 hover:bg-gray-800'
+                  }`}
               >
                 <Users size={15} />
                 Every Player
@@ -256,11 +253,10 @@ export const ReportsSection = ({
               <button
                 type="button"
                 onClick={() => setPlayerScope('selected')}
-                className={`flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition-all ${
-                  playerScope === 'selected'
-                    ? 'bg-primary text-black border-primary font-semibold'
-                    : 'bg-gray-900/70 text-gray-300 border-gray-700 hover:bg-gray-800'
-                }`}
+                className={`flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium border transition-all ${playerScope === 'selected'
+                  ? 'bg-primary text-black border-primary font-semibold'
+                  : 'bg-gray-900/70 text-gray-300 border-gray-700 hover:bg-gray-800'
+                  }`}
               >
                 <Check size={15} />
                 Selected ({selectedPlayerIds.size})
@@ -329,16 +325,14 @@ export const ReportsSection = ({
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => togglePlayer(player.id)}
-                className={`flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl border cursor-pointer transition-all touch-manipulation ${
-                  isSelected
-                    ? 'bg-primary/10 border-primary/40'
-                    : 'bg-gray-800/30 border-gray-700 hover:border-gray-600'
-                }`}
+                className={`flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl border cursor-pointer transition-all touch-manipulation ${isSelected
+                  ? 'bg-primary/10 border-primary/40'
+                  : 'bg-gray-800/30 border-gray-700 hover:border-gray-600'
+                  }`}
               >
                 <div
-                  className={`w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0 transition-all ${
-                    isSelected ? 'bg-primary border-primary' : 'border-gray-600'
-                  }`}
+                  className={`w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0 transition-all ${isSelected ? 'bg-primary border-primary' : 'border-gray-600'
+                    }`}
                 >
                   {isSelected && <Check size={12} className="text-black" />}
                 </div>

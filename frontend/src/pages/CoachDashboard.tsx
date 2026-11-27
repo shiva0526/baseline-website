@@ -38,10 +38,10 @@ const CoachDashboard = () => {
 
   // --- Hooks ---
   const playerHook = usePlayers();
-  const attendanceHook = useAttendance(playerHook.players, playerHook.setPlayers);
+  const paymentHook = usePayments(playerHook.players);
+  const attendanceHook = useAttendance(playerHook.players, playerHook.setPlayers, paymentHook.lastSavedAt);
   const tournamentHook = useTournaments();
   const registrationHook = useRegistrations();
-  const paymentHook = usePayments(playerHook.players);
 
   const handleLogout = async () => {
     await logoutUser();

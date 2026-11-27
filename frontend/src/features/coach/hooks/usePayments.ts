@@ -29,6 +29,7 @@ export function usePayments(players: Player[]) {
   const [paymentsLoading, setPaymentsLoading] = useState(false);
   const [savingPayments, setSavingPayments] = useState(false);
   const [downloadingReport, setDownloadingReport] = useState(false);
+  const [lastSavedAt, setLastSavedAt] = useState<number>(0);
 
   const loadPayments = useCallback(async (month: number, year: number) => {
     setPaymentsLoading(true);
@@ -77,6 +78,7 @@ export function usePayments(players: Player[]) {
       await updatePayments(selectedMonth, selectedYear, fullPayload);
       setPaymentMap(fullPayload);
       setHasUnsavedChanges(false);
+      setLastSavedAt(Date.now());
       const monthName = PAYMENT_MONTHS.find((m) => m.value === selectedMonth)?.label || selectedMonth;
       toast({
         title: 'Payments Saved',
@@ -120,6 +122,7 @@ export function usePayments(players: Player[]) {
     paymentsLoading,
     savingPayments,
     downloadingReport,
+    lastSavedAt,
     togglePlayerPayment,
     setMultiplePayments,
     handleSavePayments,

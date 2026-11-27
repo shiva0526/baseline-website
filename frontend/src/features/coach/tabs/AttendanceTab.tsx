@@ -1,8 +1,10 @@
+import { useMemo } from 'react';
 import { User, Download, ChevronLeft, ChevronRight, Check, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TabsContent } from '@/components/ui/tabs';
 import { Switch } from '@/components/ui/switch';
 import { motion } from 'framer-motion';
+import type { PaymentMap } from '@/api/payments';
 import type { Player } from '@/types/coach';
 import { isDateDisabled, shiftDays } from '../hooks/useAttendance';
 
@@ -22,6 +24,7 @@ interface AttendanceTabProps {
   attendance: Record<string, Record<number, boolean>>;
   unsavedDates: Record<string, boolean>;
   attendanceLoading: boolean;
+  monthlyPayments: PaymentMap | null;
   calendarDates: CalendarDate[];
   getWeekDates: (centerDate: string) => CalendarDate[];
   handleAttendanceToggle: (playerId: number, checked: boolean) => void;
@@ -39,11 +42,19 @@ interface AttendanceTabProps {
 
 const AttendanceTab = ({
   selectedDate, setSelectedDate, currentMonth, attendance, unsavedDates,
-  attendanceLoading, calendarDates, getWeekDates, handleAttendanceToggle, handleUpdateAttendance,
+  attendanceLoading, monthlyPayments, calendarDates, getWeekDates, handleAttendanceToggle, handleUpdateAttendance,
   handleDownloadReport, navigateMonth, filteredPlayers, searchQuery, setSearchQuery,
   selectedBatch, setSelectedBatch, setSelectedPlayer,
 }: AttendanceTabProps) => {
   const weekDates = getWeekDates(selectedDate);
+
+  const sortedPlayers = useMemo(
+    () =>
+      [...filteredPlayers].sort((a, b) =>
+        (a.name || '').localeCompare(b.name || '', undefined, { sensitivity: 'base' })
+      ),
+    [filteredPlayers]
+  );
 
   // Derive active month label directly from selectedDate (e.g. "Sep", "Oct", "Nov")
   const activeMonthLabel = (() => {
@@ -194,9 +205,10 @@ const AttendanceTab = ({
           {/* Player List */}
           <div className="space-y-2 lg:space-y-3 max-h-[60vh] lg:max-h-[500px] overflow-y-auto text-white pb-28 lg:pb-0">
             <input type="text" placeholder="Search..." value={searchQuery} onChange={e => setSearchQuery(e.target.value)} className="w-full bg-gray-800 border-gray-700 rounded-lg px-4 py-2.5 lg:py-2 mb-3 lg:mb-4 text-white text-base lg:text-sm" />
-            {filteredPlayers.map(p => {
+            {sortedPlayers.map(p => {
               const isPresent = attendance[selectedDate]?.[p.id] || false;
               const isDisabled = isDateDisabled(selectedDate);
+              const showUnpaidMark = monthlyPayments !== null && !monthlyPayments[p.id];
 
               return (
                 <div key={p.id}>
@@ -224,6 +236,9 @@ const AttendanceTab = ({
                         className="font-semibold text-white hover:text-primary truncate block max-w-full text-left"
                       >
                         {p.name}
+                        {showUnpaidMark && (
+                          <span className="text-red-400 font-bold ml-1" title="Fee unpaid for this month">!</span>
+                        )}
                       </button>
                       <div className="flex items-center gap-2 mt-0.5">
                         <span className="text-xs text-primary">{p.program}</span>
@@ -251,8 +266,11 @@ const AttendanceTab = ({
                           : <User size={20} />}
                       </div>
                       <div>
-                        <h3 className="font-semibold cursor-pointer hover:text-primary transition-colors flex items-center gap-2" onClick={() => setSelectedPlayer(p)}>
-                          {p.name}
+                        <h3 className="font-semibold cursor-pointer hover:text-primary transition-colors flex items-center gap-1.5" onClick={() => setSelectedPlayer(p)}>
+                          <span>{p.name}</span>
+                          {showUnpaidMark && (
+                            <span className="text-red-400 font-bold" title="Fee unpaid for this month">!</span>
+                          )}
                         </h3>
                         <div className="flex gap-3 text-xs text-gray-400">
                           <span className="text-primary">{p.program}</span>
